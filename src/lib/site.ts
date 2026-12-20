@@ -9,7 +9,8 @@ export const site = {
   url: env.NEXT_PUBLIC_SITE_URL,
   locale: "en_US",
   email: "[YOUR EMAIL]",
-  phone: "[YOUR PHONE]",
+  phone: "+250 786 962 330",
+  phoneHref: "tel:+250786962330",
   nav: [
     { label: "Destinations", href: "/destinations" },
     { label: "Journeys", href: "/journeys" },

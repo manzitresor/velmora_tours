@@ -43,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             slogan: site.slogan,
             description: site.description,
             url: site.url,
+            telephone: site.phone,
           }}
         />
         <Header />

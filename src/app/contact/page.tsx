@@ -24,7 +24,11 @@ export default function ContactPage() {
             <dt className="eyebrow">Email</dt>
             <dd>{site.email}</dd>
             <dt className="eyebrow mt-4">Phone</dt>
-            <dd>{site.phone}</dd>
+            <dd>
+              <a href={site.phoneHref} className="underline-offset-4 hover:underline">
+                {site.phone}
+              </a>
+            </dd>
           </dl>
         </div>
         <div className="lg:col-span-8">

@@ -45,7 +45,9 @@ export function Footer() {
             <div className="flex flex-col">
               <h2 className={colTitle}>Speak to a designer</h2>
               <span>{site.email}</span>
-              <span>{site.phone}</span>
+              <a href={site.phoneHref} className="hover:text-white">
+                {site.phone}
+              </a>
             </div>
           </div>
         </div>

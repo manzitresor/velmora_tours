@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Velmora Luxury Travel
 
-## Getting Started
-
-First, run the development server:
+*Beyond Travel, Into Luxury.* — Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # set NEXT_PUBLIC_SITE_URL
+npm run dev                  # http://localhost:3000
+npm run check                # lint + typecheck + tests
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
+- `src/app` — routes, `robots.ts`, `sitemap.ts`, `manifest.ts`, metadata
+- `src/components/ui` — design-system primitives (Button…); `layout/` header & footer; `seo/` JSON-LD
+- `src/lib` — `site.ts` (brand config), `fonts.ts`, `utils.ts`
+- `src/app/globals.css` — design tokens (colours, fonts) from the Velmora design system
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO approach
+Server Components and static prerendering by default; `next/font` (self-hosted, no layout shift);
+`next/image` (AVIF/WebP); Metadata API, canonical URLs, Open Graph, sitemap, robots, JSON-LD.
+Client JS (e.g. `motion`) only inside small interactive components.

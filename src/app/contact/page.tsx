@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { InquiryForm } from "@/features/contact/inquiry-form";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Tell us about your trip and a Velmora travel designer will reply within 24 hours.",
+  alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage() {
+  return (
+    <main className="py-20 md:py-24">
+      <Container className="grid gap-14 lg:grid-cols-12">
+        <div className="flex flex-col gap-8 lg:col-span-4">
+          <SectionHeading
+            eyebrow="Contact"
+            title="Plan your journey"
+            text="Share a few details and a designer will reply within 24 hours."
+          />
+          <dl className="text-slate flex flex-col gap-1">
+            <dt className="eyebrow">Email</dt>
+            <dd>{site.email}</dd>
+            <dt className="eyebrow mt-4">Phone</dt>
+            <dd>{site.phone}</dd>
+          </dl>
+        </div>
+        <div className="lg:col-span-8">
+          <InquiryForm />
+        </div>
+      </Container>
+    </main>
+  );
+}

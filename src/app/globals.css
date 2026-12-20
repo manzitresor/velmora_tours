@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Velmora design tokens — mirrors the Design System canvas */
+@theme {
+  --color-abyss: #051e23;
+  --color-teal: #1c4b56;
+  --color-ivory: #faf6ee;
+  --color-sand: #f4ede2;
+  --color-gold: #b8935a;
+  --color-gold-light: #d9b97c;
+  --color-saddle: #6d4725;
+  --color-terracotta: #b5562f;
+  --color-slate: #3d5258;
+  --color-line: #e4dac6;
+
+  --font-display: var(--font-cinzel), "Times New Roman", serif;
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+
+  --tracking-eyebrow: 0.26em;
+  --tracking-button: 0.2em;
+
+  --shadow-lift: 0 18px 40px -16px rgb(5 30 35 / 0.28);
+
+  --container-site: 90rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-abyss);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-saddle);
 }

@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { JourneyCard } from "@/components/sections/journey-card";
+import { CtaBand } from "@/components/sections/cta";
+import { journeys } from "@/content/journeys";
+
+export const metadata: Metadata = {
+  title: "Signature journeys",
+  description:
+    "Handpicked luxury journeys through Rwanda and East Africa, each tailored to you by a personal travel designer.",
+  alternates: { canonical: "/journeys" },
+};
+
+export default function JourneysPage() {
+  return (
+    <main>
+      <section className="py-20 md:py-24">
+        <Container className="flex flex-col gap-14">
+          <SectionHeading
+            eyebrow="Signature journeys"
+            title="Starting points, never packages"
+            text="Choose a journey to begin with. Your designer will reshape the route, the pace and the places you stay."
+          />
+          <div className="grid gap-8 md:grid-cols-3">
+            {journeys.map((j) => (
+              <JourneyCard key={j.slug} journey={j} />
+            ))}
+          </div>
+        </Container>
+      </section>
+      <CtaBand />
+    </main>
+  );
+}

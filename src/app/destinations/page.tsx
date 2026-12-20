@@ -23,7 +23,7 @@ export default function DestinationsPage() {
             title="East Africa, beautifully"
             text="Four countries, each with its own rhythm. Combine them, or choose one and go deep."
           />
-          <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+          <ul className="reveal-stagger grid gap-x-8 gap-y-12 md:grid-cols-2">
             {destinations.map((d) => (
               <li key={d.slug} className="group relative flex flex-col gap-4">
                 <Photo

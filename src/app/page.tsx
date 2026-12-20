@@ -32,14 +32,14 @@ export default function HomePage() {
           alt="A mountain gorilla sitting among bamboo in Volcanoes National Park"
           tone="bg-teal"
           priority
-          className="absolute inset-0"
+          className="hero-parallax absolute inset-x-0 -top-[8%] h-[116%]"
         />
         <div
           aria-hidden
           className="from-abyss/90 via-abyss/35 to-abyss/20 absolute inset-0 bg-linear-to-t"
         />
         <Container className="relative pt-40 pb-20 md:pb-24">
-          <div className="flex max-w-3xl flex-col gap-7">
+          <div className="enter flex max-w-3xl flex-col gap-7">
             <Stars className="text-gold-light" />
             <h1 className="text-4xl md:text-6xl">
               Beyond Travel,
@@ -69,7 +69,7 @@ export default function HomePage() {
             title="Excellence, hosted personally"
             text="Every journey should be as unique as you are. We listen first, then design something that feels entirely your own."
           />
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p) => (
               <li
                 key={p.title}
@@ -95,7 +95,7 @@ export default function HomePage() {
               All destinations →
             </Link>
           </div>
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul className="reveal-stagger grid gap-6 md:grid-cols-2">
             {destinations.map((d) => (
               <li key={d.slug} className="group relative min-h-96 overflow-hidden text-white">
                 <Photo
@@ -138,7 +138,7 @@ export default function HomePage() {
               All journeys →
             </Link>
           </div>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
             {journeys.map((j) => (
               <JourneyCard key={j.slug} journey={j} />
             ))}
@@ -149,7 +149,7 @@ export default function HomePage() {
       <section className="py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading eyebrow="Wild encounters" title="Moments you carry home" />
-          <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <ul className="reveal-stagger grid grid-cols-2 gap-4 md:grid-cols-4">
             {moments.map((m) => (
               <li key={m.src}>
                 <Photo
@@ -167,7 +167,7 @@ export default function HomePage() {
       <section className="bg-abyss py-24 text-white">
         <Container className="flex flex-col gap-12">
           <SectionHeading light eyebrow="Guest voices" title="Loved by travellers" />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="reveal-stagger grid gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
               <figure
                 key={i}

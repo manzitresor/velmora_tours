@@ -22,7 +22,7 @@ export default function JourneysPage() {
             title="Starting points, never packages"
             text="Choose a journey to begin with. Your designer will reshape the route, the pace and the places you stay."
           />
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
             {journeys.map((j) => (
               <JourneyCard key={j.slug} journey={j} />
             ))}

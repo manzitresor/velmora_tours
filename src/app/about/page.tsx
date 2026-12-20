@@ -100,7 +100,7 @@ export default function AboutPage() {
       <section className="bg-sand py-20 md:py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading eyebrow="What we believe" title="Three promises" />
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="reveal-stagger grid gap-6 md:grid-cols-3">
             {values.map((v) => (
               <li
                 key={v.title}
@@ -117,7 +117,7 @@ export default function AboutPage() {
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading eyebrow="How it works" title="From first call to final transfer" />
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="reveal-stagger grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s) => (
               <li key={s.n} className="border-line flex flex-col gap-3 border-t pt-6">
                 <span aria-hidden className="font-display text-gold text-4xl">
@@ -134,7 +134,7 @@ export default function AboutPage() {
       <section className="bg-abyss py-20 text-white md:py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading light eyebrow="At your service" title="What every journey includes" />
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p) => (
               <li
                 key={p.title}
@@ -152,7 +152,7 @@ export default function AboutPage() {
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading eyebrow="The team" title="The people behind your journey" />
-          <ul className="grid gap-8 sm:grid-cols-3">
+          <ul className="reveal-stagger grid gap-8 sm:grid-cols-3">
             {team.map((t, i) => (
               <li key={i} className="flex flex-col gap-4">
                 <Photo tone="bg-slate" label="Portrait" className="aspect-4/5" />

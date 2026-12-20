@@ -90,7 +90,7 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
       <section className="bg-sand py-20">
         <Container className="flex flex-col gap-10">
           <h2 className="text-3xl">Keep reading</h2>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="reveal-stagger grid gap-8 md:grid-cols-2">
             {more.map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}

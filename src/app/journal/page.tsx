@@ -22,7 +22,7 @@ export default function JournalPage() {
             title="Notes from the road"
             text="Practical guides and stories to help you plan, and to make you want to go."
           />
-          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+          <div className="reveal-stagger grid gap-x-8 gap-y-14 md:grid-cols-2">
             {posts.map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}

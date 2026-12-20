@@ -20,7 +20,9 @@ export function Header() {
     <header
       className={cn(
         "z-50 w-full",
-        overlay ? "absolute top-0 left-0" : "border-line bg-ivory relative border-b",
+        overlay
+          ? "header-fade fixed inset-x-0 top-0"
+          : "border-line bg-ivory sticky top-0 border-b",
         open && "bg-abyss",
       )}
     >

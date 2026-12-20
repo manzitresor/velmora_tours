@@ -11,7 +11,7 @@ export function JourneyCard({ journey }: { journey: Journey }) {
         tone={journey.tone}
         label="Photo"
         sizes="(min-width:1024px) 30vw, 100vw"
-        className="aspect-4/5"
+        className="aspect-4/5 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
       />
       <p className="eyebrow">
         {journey.destination} · {journey.days} days

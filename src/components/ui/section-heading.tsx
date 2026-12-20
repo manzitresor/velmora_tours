@@ -14,7 +14,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("flex max-w-3xl flex-col gap-4", className)}>
+    <div className={cn("reveal flex max-w-3xl flex-col gap-4", className)}>
       <p className={cn("eyebrow", light && "text-gold-light")}>{eyebrow}</p>
       <h2 className="text-3xl md:text-[2.5rem]">{title}</h2>
       {text ? (

@@ -11,7 +11,7 @@ export function PostCard({ post }: { post: Post }) {
         tone={post.tone}
         label="Photo"
         sizes="(min-width:768px) 45vw, 100vw"
-        className="aspect-16/9"
+        className="aspect-16/9 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
       />
       <p className="text-saddle text-sm">
         <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.category}

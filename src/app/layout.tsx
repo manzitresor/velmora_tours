@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             telephone: site.phone,
           }}
         />
+        <div aria-hidden className="scroll-progress" />
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />

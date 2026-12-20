@@ -73,7 +73,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
               Plan a {d.name} journey
             </ButtonLink>
           </div>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+          <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:col-span-7">
             {d.highlights.map((h) => (
               <li
                 key={h.title}
@@ -91,7 +91,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
         <section className="bg-sand py-20">
           <Container className="flex flex-col gap-10">
             <h2 className="text-3xl">Journeys in {d.name}</h2>
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="reveal-stagger grid gap-8 md:grid-cols-3">
               {related.map((j) => (
                 <JourneyCard key={j.slug} journey={j} />
               ))}

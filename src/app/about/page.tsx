@@ -87,7 +87,13 @@ export default function AboutPage() {
               <ButtonLink href="/contact">Plan your journey</ButtonLink>
             </div>
           </div>
-          <Photo tone="bg-teal" label="Team photo" className="aspect-4/3" />
+          <Photo
+            src="/images/akagera-savannah.jpg"
+            alt="Wildlife on the savannah of Akagera National Park"
+            tone="bg-teal"
+            className="aspect-4/3"
+            sizes="(min-width:1024px) 50vw, 100vw"
+          />
         </Container>
       </section>
 

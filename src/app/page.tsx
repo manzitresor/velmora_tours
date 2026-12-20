@@ -10,11 +10,30 @@ import { journeys } from "@/content/journeys";
 import { promises, testimonials } from "@/content/testimonials";
 import { site } from "@/lib/site";
 
+const moments = [
+  { src: "/images/golden-monkey.jpeg", alt: "A golden monkey looking into the camera" },
+  {
+    src: "/images/colobus-monkeys.jpeg",
+    alt: "Two colobus monkeys perched on a branch in Nyungwe",
+  },
+  { src: "/images/elephant-dust-bath.jpeg", alt: "An elephant throwing red dust over its back" },
+  {
+    src: "/images/intore-dancers.jpeg",
+    alt: "Intore dancers in a traditional Rwandan performance",
+  },
+];
+
 export default function HomePage() {
   return (
     <main>
       <section className="bg-teal relative flex min-h-[44rem] items-end overflow-hidden text-white">
-        <Photo tone="bg-teal" label="Hero photo or video" priority className="absolute inset-0" />
+        <Photo
+          src="/images/hero-gorilla-silverback.jpg"
+          alt="A mountain gorilla sitting among bamboo in Volcanoes National Park"
+          tone="bg-teal"
+          priority
+          className="absolute inset-0"
+        />
         <div
           aria-hidden
           className="from-abyss/90 via-abyss/35 to-abyss/20 absolute inset-0 bg-linear-to-t"
@@ -80,8 +99,10 @@ export default function HomePage() {
             {destinations.map((d) => (
               <li key={d.slug} className="group relative min-h-96 overflow-hidden text-white">
                 <Photo
+                  src={d.image}
+                  alt={d.alt}
                   tone={d.tone}
-                  label="Photo"
+                  sizes="(min-width:768px) 50vw, 100vw"
                   className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
@@ -122,6 +143,24 @@ export default function HomePage() {
               <JourneyCard key={j.slug} journey={j} />
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section className="py-24">
+        <Container className="flex flex-col gap-12">
+          <SectionHeading eyebrow="Wild encounters" title="Moments you carry home" />
+          <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {moments.map((m) => (
+              <li key={m.src}>
+                <Photo
+                  src={m.src}
+                  alt={m.alt}
+                  sizes="(min-width:768px) 25vw, 50vw"
+                  className="aspect-3/4"
+                />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

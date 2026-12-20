@@ -45,7 +45,14 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
         }}
       />
       <section className="relative flex min-h-[28rem] items-end overflow-hidden text-white">
-        <Photo tone={d.tone} label="Photo" priority className="absolute inset-0" />
+        <Photo
+          src={d.image}
+          alt={d.alt}
+          tone={d.tone}
+          label="Photo"
+          priority
+          className="absolute inset-0"
+        />
         <div aria-hidden className="from-abyss/85 to-abyss/10 absolute inset-0 bg-linear-to-t" />
         <Container className="relative pb-16">
           <p className="eyebrow text-gold-light">Destination</p>

@@ -26,7 +26,13 @@ export default function DestinationsPage() {
           <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {destinations.map((d) => (
               <li key={d.slug} className="group relative flex flex-col gap-4">
-                <Photo tone={d.tone} label="Photo" className="aspect-4/3" />
+                <Photo
+                  src={d.image}
+                  alt={d.alt}
+                  tone={d.tone}
+                  label="Photo"
+                  className="aspect-4/3"
+                />
                 <h2 className="text-3xl">
                   <Link href={`/destinations/${d.slug}`} className="after:absolute after:inset-0">
                     {d.name}

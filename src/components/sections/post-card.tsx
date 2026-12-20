@@ -6,6 +6,8 @@ export function PostCard({ post }: { post: Post }) {
   return (
     <article className="group relative flex flex-col gap-4">
       <Photo
+        src={post.image}
+        alt={post.alt}
         tone={post.tone}
         label="Photo"
         sizes="(min-width:768px) 45vw, 100vw"

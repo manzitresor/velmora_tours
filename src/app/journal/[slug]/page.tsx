@@ -66,7 +66,14 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
               {post.readMinutes} min read
             </p>
           </header>
-          <Photo tone={post.tone} label="Photo" priority className="aspect-16/9" />
+          <Photo
+            src={post.image}
+            alt={post.alt}
+            tone={post.tone}
+            label="Photo"
+            priority
+            className="aspect-16/9"
+          />
           <div className="text-slate flex flex-col gap-6 text-lg">
             {post.body.map((b, i) =>
               "h" in b ? (

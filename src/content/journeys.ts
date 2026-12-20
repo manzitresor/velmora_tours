@@ -8,6 +8,8 @@ export type Journey = {
   includes: string[];
   itinerary: { day: string; title: string; text: string }[];
   tone: string;
+  image: string;
+  alt: string;
 };
 
 export const journeys: Journey[] = [
@@ -44,6 +46,8 @@ export const journeys: Journey[] = [
       },
     ],
     tone: "bg-teal",
+    image: "/images/gorilla-mother-and-infant.jpeg",
+    alt: "A mountain gorilla mother holding her infant",
   },
   {
     slug: "rwanda-grand-journey",
@@ -83,6 +87,8 @@ export const journeys: Journey[] = [
       },
     ],
     tone: "bg-slate",
+    image: "/images/nyungwe-canopy-walk.jpeg",
+    alt: "The canopy walkway above Nyungwe Forest",
   },
   {
     slug: "east-africa-signature",
@@ -117,6 +123,8 @@ export const journeys: Journey[] = [
       },
     ],
     tone: "bg-saddle",
+    image: "/images/akagera-elephant.jpeg",
+    alt: "An African elephant walking toward the camera",
   },
 ];
 

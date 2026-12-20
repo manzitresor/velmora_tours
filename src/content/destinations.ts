@@ -6,6 +6,8 @@ export type Destination = {
   highlights: { title: string; text: string }[];
   bestTime: string;
   tone: string;
+  image: string;
+  alt: string;
 };
 
 export const destinations: Destination[] = [
@@ -35,6 +37,8 @@ export const destinations: Destination[] = [
     ],
     bestTime: "June to September and December to February",
     tone: "bg-teal",
+    image: "/images/rwanda-forest-lodge.jpeg",
+    alt: "Thatched forest lodge among the hills of Rwanda at dusk",
   },
   {
     slug: "uganda",
@@ -62,6 +66,8 @@ export const destinations: Destination[] = [
     ],
     bestTime: "June to September and December to February",
     tone: "bg-slate",
+    image: "/images/uganda-chimpanzee.jpeg",
+    alt: "A chimpanzee resting in a fig tree",
   },
   {
     slug: "tanzania",
@@ -89,6 +95,8 @@ export const destinations: Destination[] = [
     ],
     bestTime: "June to October for the migration; January to March for calving",
     tone: "bg-saddle",
+    image: "/images/lion-savannah.jpeg",
+    alt: "A lion resting on the savannah",
   },
   {
     slug: "kenya",
@@ -116,6 +124,8 @@ export const destinations: Destination[] = [
     ],
     bestTime: "July to October and January to February",
     tone: "bg-teal",
+    image: "/images/kenya-giraffes-mara.jpeg",
+    alt: "Giraffes on the plains of the Masai Mara",
   },
 ];
 

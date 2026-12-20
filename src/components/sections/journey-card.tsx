@@ -6,6 +6,8 @@ export function JourneyCard({ journey }: { journey: Journey }) {
   return (
     <article className="group relative flex flex-col gap-4">
       <Photo
+        src={journey.image}
+        alt={journey.alt}
         tone={journey.tone}
         label="Photo"
         sizes="(min-width:1024px) 30vw, 100vw"

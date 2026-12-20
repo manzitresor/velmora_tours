@@ -6,6 +6,8 @@ export type Post = {
   date: string; // ISO yyyy-mm-dd
   readMinutes: number;
   tone: string;
+  image?: string;
+  alt?: string;
   body: ({ h: string } | { p: string })[];
 };
 
@@ -19,6 +21,8 @@ export const posts: Post[] = [
     date: "2026-11-12",
     readMinutes: 5,
     tone: "bg-teal",
+    image: "/images/gorillas-in-the-undergrowth.jpeg",
+    alt: "Two mountain gorillas in dense green undergrowth",
     body: [
       {
         p: "A gorilla trek is as much about the walk as the encounter. Days start early with a briefing at the park headquarters, where guides assign each group to a habituated family based on fitness and preference.",
@@ -46,6 +50,8 @@ export const posts: Post[] = [
     date: "2026-10-03",
     readMinutes: 4,
     tone: "bg-slate",
+    image: "/images/akagera-savannah.jpg",
+    alt: "Wildlife on the savannah of Akagera National Park",
     body: [
       {
         p: "Rwanda sits close to the equator, so temperatures stay mild all year. What changes is the rain, and with it the colour of the hills and the condition of the trails.",
@@ -90,6 +96,8 @@ export const posts: Post[] = [
     date: "2026-08-22",
     readMinutes: 6,
     tone: "bg-teal",
+    image: "/images/kenya-giraffes-mara.jpeg",
+    alt: "Giraffes on the plains of the Masai Mara",
     body: [
       {
         p: "Our most requested combination links two very different kinds of wildlife: the quiet intimacy of a gorilla family and the sweep of the Mara's plains.",

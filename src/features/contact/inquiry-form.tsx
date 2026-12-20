@@ -14,6 +14,7 @@ const label = "mb-2 block text-xs font-medium tracking-[0.2em] text-saddle upper
 
 export function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
+  const [errorText, setErrorText] = useState("");
   const {
     register,
     handleSubmit,
@@ -22,7 +23,11 @@ export function InquiryForm() {
 
   async function onSubmit(values: InquiryInput) {
     const res = await sendInquiry(values);
-    setStatus(res.ok ? "sent" : "error");
+    if (res.ok) setStatus("sent");
+    else {
+      setErrorText(res.error);
+      setStatus("error");
+    }
   }
 
   if (status === "sent") {
@@ -36,6 +41,10 @@ export function InquiryForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-6 sm:grid-cols-2">
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
       <div>
         <label htmlFor="name" className={label}>
           Name
@@ -106,7 +115,7 @@ export function InquiryForm() {
         </Button>
         {status === "error" && (
           <p role="alert" className="text-terracotta">
-            Something went wrong. Please try again.
+            {errorText || "Something went wrong. Please try again."}
           </p>
         )}
       </div>

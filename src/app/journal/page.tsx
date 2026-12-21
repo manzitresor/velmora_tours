@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { ImageHero } from "@/components/ui/image-hero";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { PostCard } from "@/components/sections/post-card";
 import { CtaBand } from "@/components/sections/cta";
 import { posts } from "@/content/posts";
@@ -15,13 +15,19 @@ export const metadata: Metadata = {
 export default function JournalPage() {
   return (
     <main>
+      <ImageHero
+        tall
+        image="/images/gorillas-in-the-undergrowth.jpeg"
+        alt="Mountain gorillas resting in the undergrowth"
+        eyebrow="The Journal"
+        title="Notes from the road"
+        text="Practical guides and stories to help you plan, and to make you want to go."
+        primary={{ label: "Plan your journey", href: "/contact" }}
+        secondary={{ label: "Travel guide", href: "/travel-guide" }}
+      />
+
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-14">
-          <SectionHeading
-            eyebrow="The Journal"
-            title="Notes from the road"
-            text="Practical guides and stories to help you plan, and to make you want to go."
-          />
           <div className="reveal-stagger grid gap-x-8 gap-y-14 md:grid-cols-2">
             {posts.map((p) => (
               <PostCard key={p.slug} post={p} />

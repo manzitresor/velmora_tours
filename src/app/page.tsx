@@ -4,9 +4,17 @@ import { Container } from "@/components/ui/container";
 import { Photo } from "@/components/ui/photo";
 import { SectionHeading, Stars } from "@/components/ui/section-heading";
 import { JourneyCard } from "@/components/sections/journey-card";
+import { ExperienceCard } from "@/components/sections/experience-card";
+import { GuideCard } from "@/components/sections/guide-card";
+import { PostCard } from "@/components/sections/post-card";
+import { FaqList } from "@/components/sections/faq-list";
 import { CtaBand } from "@/components/sections/cta";
 import { destinations } from "@/content/destinations";
+import { experiences } from "@/content/experiences";
+import { faqGroups } from "@/content/faq";
+import { guides } from "@/content/guide";
 import { journeys } from "@/content/journeys";
+import { posts } from "@/content/posts";
 import { promises, testimonials } from "@/content/testimonials";
 import { site } from "@/lib/site";
 
@@ -23,7 +31,34 @@ const moments = [
   },
 ];
 
+const steps = [
+  {
+    n: "01",
+    title: "Listen",
+    text: "A short conversation about what you love, who is travelling and how you like to move.",
+  },
+  {
+    n: "02",
+    title: "Design",
+    text: "Within 24 hours, a first sketch of your journey, refined with you until it feels right.",
+  },
+  {
+    n: "03",
+    title: "Host",
+    text: "Private guides, seamless transfers and a designer reachable around the clock.",
+  },
+  {
+    n: "04",
+    title: "Remember",
+    text: "A thoughtful farewell and the small details that make a journey last.",
+  },
+];
+
 export default function HomePage() {
+  const countries = destinations.filter((d) => d.kind !== "place");
+  const featured = journeys.slice(0, 3);
+  const faqs = faqGroups.flatMap((g) => g.items).slice(0, 6);
+
   return (
     <main>
       <section className="bg-teal relative flex min-h-[44rem] items-end overflow-hidden text-white">
@@ -96,7 +131,7 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className="reveal-stagger grid gap-6 md:grid-cols-2">
-            {destinations.map((d) => (
+            {countries.map((d) => (
               <li key={d.slug} className="group relative min-h-96 overflow-hidden text-white">
                 <Photo
                   src={d.image}
@@ -127,6 +162,29 @@ export default function HomePage() {
         <Container className="flex flex-col gap-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
+              eyebrow="Experiences"
+              title="Moments worth travelling for"
+              text="Time with gorillas, chimpanzees and the Big Five, wrapped in culture, forest and lake."
+            />
+            <Link
+              href="/experiences"
+              className="border-saddle text-saddle border-b pb-1 text-sm tracking-[0.14em] uppercase"
+            >
+              All experiences →
+            </Link>
+          </div>
+          <div className="reveal-stagger grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {experiences.slice(0, 6).map((e) => (
+              <ExperienceCard key={e.slug} experience={e} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-sand py-24">
+        <Container className="flex flex-col gap-12">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
               eyebrow="Signature journeys"
               title="Three ways to begin"
               text="Each one is a starting point, never a package. Your designer reshapes every detail."
@@ -139,7 +197,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="reveal-stagger grid gap-8 md:grid-cols-3">
-            {journeys.map((j) => (
+            {featured.map((j) => (
               <JourneyCard key={j.slug} journey={j} />
             ))}
           </div>
@@ -147,6 +205,25 @@ export default function HomePage() {
       </section>
 
       <section className="py-24">
+        <Container className="flex flex-col gap-12">
+          <SectionHeading
+            eyebrow="How it works"
+            title="From first call to final transfer"
+            text="One designer, one conversation and a journey that is entirely yours."
+          />
+          <ol className="reveal-stagger grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((st) => (
+              <li key={st.n} className="border-line flex flex-col gap-3 border-t pt-6">
+                <span className="font-display text-gold text-3xl">{st.n}</span>
+                <h3 className="text-xl">{st.title}</h3>
+                <p className="text-slate">{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="bg-sand py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading eyebrow="Wild encounters" title="Moments you carry home" />
           <ul className="reveal-stagger grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -182,6 +259,61 @@ export default function HomePage() {
               </figure>
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section className="py-24">
+        <Container className="flex flex-col gap-12">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow="The Journal" title="Stories from the field" />
+            <Link
+              href="/journal"
+              className="border-saddle text-saddle border-b pb-1 text-sm tracking-[0.14em] uppercase"
+            >
+              Read the journal →
+            </Link>
+          </div>
+          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
+            {posts.slice(0, 3).map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-sand py-24">
+        <Container className="flex flex-col gap-12">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Travel guide"
+              title="Plan with confidence"
+              text="When to go, what to pack, visas and health, answered plainly."
+            />
+            <Link
+              href="/travel-guide"
+              className="border-saddle text-saddle border-b pb-1 text-sm tracking-[0.14em] uppercase"
+            >
+              Full guide →
+            </Link>
+          </div>
+          <div className="reveal-stagger grid gap-6 md:grid-cols-3">
+            {guides.slice(0, 3).map((g) => (
+              <GuideCard key={g.slug} guide={g} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-24">
+        <Container className="flex max-w-4xl flex-col gap-10">
+          <SectionHeading eyebrow="FAQ" title="Good questions" />
+          <FaqList items={faqs} />
+          <Link
+            href="/faq"
+            className="border-saddle text-saddle self-start border-b pb-1 text-sm tracking-[0.14em] uppercase"
+          >
+            All questions →
+          </Link>
         </Container>
       </section>
 

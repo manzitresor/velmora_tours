@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CopyrightYear } from "./copyright-year";
 import { site } from "@/lib/site";
 import { destinations } from "@/content/destinations";
+import { experiences } from "@/content/experiences";
 import { Container } from "@/components/ui/container";
 
 const colTitle = "mb-3 text-xs font-medium tracking-[0.24em] text-gold-light uppercase";
@@ -18,28 +19,56 @@ export function Footer() {
             </p>
             <p className="mt-4 text-sm">{site.description}</p>
           </div>
-          <div className="flex flex-wrap gap-16 text-sm leading-8">
+          <div className="flex flex-wrap gap-x-14 gap-y-10 text-sm leading-8">
             <nav aria-label="Destinations" className="flex flex-col">
               <h2 className={colTitle}>Destinations</h2>
-              {destinations.map((d) => (
-                <Link key={d.slug} href={`/destinations/${d.slug}`} className="hover:text-white">
-                  {d.name}
+              {destinations
+                .filter((d) => d.kind !== "place")
+                .map((d) => (
+                  <Link key={d.slug} href={`/destinations/${d.slug}`} className="hover:text-white">
+                    {d.name}
+                  </Link>
+                ))}
+            </nav>
+            <nav aria-label="Experiences" className="flex flex-col">
+              <h2 className={colTitle}>Experiences</h2>
+              {experiences.slice(0, 6).map((e) => (
+                <Link key={e.slug} href={`/experiences/${e.slug}`} className="hover:text-white">
+                  {e.name}
                 </Link>
               ))}
             </nav>
-            <nav aria-label="Company" className="flex flex-col">
-              <h2 className={colTitle}>Velmora</h2>
+            <nav aria-label="Plan your trip" className="flex flex-col">
+              <h2 className={colTitle}>Plan your trip</h2>
               <Link href="/journeys" className="hover:text-white">
                 Journeys
+              </Link>
+              <Link href="/stays" className="hover:text-white">
+                Stays
+              </Link>
+              <Link href="/travel-guide" className="hover:text-white">
+                Travel guide
+              </Link>
+              <Link href="/faq" className="hover:text-white">
+                FAQ
+              </Link>
+              <Link href="/contact" className="hover:text-white">
+                Contact
+              </Link>
+            </nav>
+            <nav aria-label="Company" className="flex flex-col">
+              <h2 className={colTitle}>Velmora</h2>
+              <Link href="/about" className="hover:text-white">
+                About
               </Link>
               <Link href="/journal" className="hover:text-white">
                 Journal
               </Link>
-              <Link href="/about" className="hover:text-white">
-                About
+              <Link href="/privacy" className="hover:text-white">
+                Privacy
               </Link>
-              <Link href="/contact" className="hover:text-white">
-                Contact
+              <Link href="/terms" className="hover:text-white">
+                Terms
               </Link>
             </nav>
             <div className="flex flex-col">

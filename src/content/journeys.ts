@@ -126,6 +126,207 @@ export const journeys: Journey[] = [
     image: "/images/akagera-elephant.jpeg",
     alt: "An African elephant walking toward the camera",
   },
+
+  {
+    slug: "rwanda-primates-and-savannah",
+    title: "Rwanda: Primates and Savannah",
+    destination: "Rwanda",
+    days: 6,
+    summary: "Gorillas in the mist, then lions and rhinos on the plains.",
+    description:
+      "A balanced first journey through Rwanda: the forest and the savannah, a gorilla trek and a Big Five safari, hosted from Kigali to Kigali.",
+    includes: [
+      "Gorilla trekking permit",
+      "Private vehicle and guide throughout",
+      "Five nights in luxury lodges and camps",
+      "All meals and park fees",
+      "Airport transfers",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Kigali",
+        text: "Arrive, meet your guide and visit the Genocide Memorial or a gallery, depending on your energy.",
+      },
+      {
+        day: "Days 2–3",
+        title: "Volcanoes National Park",
+        text: "A gorilla trek, with golden monkeys or a village visit on the second morning.",
+      },
+      {
+        day: "Days 4–5",
+        title: "Akagera National Park",
+        text: "Game drives, a boat safari on Lake Ihema and a bush sundowner.",
+      },
+      {
+        day: "Day 6",
+        title: "Departure",
+        text: "A relaxed morning and your transfer to Kigali airport.",
+      },
+    ],
+    tone: "bg-saddle",
+    image: "/images/akagera-savannah.jpg",
+    alt: "The open savannah of Akagera National Park",
+  },
+  {
+    slug: "romance-in-rwanda",
+    title: "Romance in Rwanda",
+    destination: "Rwanda",
+    days: 8,
+    summary: "A honeymoon of forest, lake and candlelight.",
+    description:
+      "A slower, more private journey for couples: a gorilla trek, a forest lodge with a view, then several quiet days by Lake Kivu with spa time and private dining.",
+    includes: [
+      "Gorilla trekking permit for two",
+      "Private vehicle and guide",
+      "Seven nights in boutique lodges and a lakeside villa",
+      "All meals, with two private dinners",
+      "Welcome gift and flowers on arrival",
+    ],
+    itinerary: [
+      {
+        day: "Days 1–2",
+        title: "Kigali and the hills",
+        text: "An easy arrival, a first dinner and a drive north through the hills.",
+      },
+      {
+        day: "Days 3–4",
+        title: "Volcanoes National Park",
+        text: "A morning with the gorillas, then a spa treatment and a candlelit dinner.",
+      },
+      {
+        day: "Days 5–7",
+        title: "Lake Kivu",
+        text: "Kayaking, a sunset cruise and long, quiet lunches overlooking the water.",
+      },
+      {
+        day: "Day 8",
+        title: "Departure",
+        text: "A leisurely breakfast before the transfer to Kigali.",
+      },
+    ],
+    tone: "bg-teal",
+    image: "/images/rwanda-forest-lodge.jpeg",
+    alt: "A thatched forest lodge among the hills of Rwanda at dusk",
+  },
+  {
+    slug: "uganda-and-rwanda-primates",
+    title: "Uganda and Rwanda Primates",
+    destination: "Uganda · Rwanda",
+    days: 10,
+    summary: "Chimpanzees, gorillas and golden monkeys across two countries.",
+    description:
+      "For travellers who want every primate encounter: chimpanzee tracking in Kibale, gorillas in Bwindi and Volcanoes, and golden monkeys in the bamboo.",
+    includes: [
+      "Chimpanzee and gorilla permits",
+      "Private vehicle and guide",
+      "Nine nights in luxury lodges",
+      "All meals and park fees",
+      "Border crossing assistance",
+    ],
+    itinerary: [
+      {
+        day: "Days 1–2",
+        title: "Entebbe to Kibale",
+        text: "Arrive in Uganda and travel to Kibale for a morning of chimpanzee tracking.",
+      },
+      {
+        day: "Days 3–4",
+        title: "Queen Elizabeth National Park",
+        text: "A boat safari on the Kazinga Channel and a game drive for tree-climbing lions.",
+      },
+      {
+        day: "Days 5–6",
+        title: "Bwindi Impenetrable Forest",
+        text: "Gorilla trekking in the ancient forest, then a Batwa cultural walk.",
+      },
+      {
+        day: "Days 7–9",
+        title: "Rwanda",
+        text: "Cross into Rwanda for a second gorilla trek and golden monkeys in Volcanoes.",
+      },
+      {
+        day: "Day 10",
+        title: "Departure",
+        text: "Transfer to Kigali for your flight home.",
+      },
+    ],
+    tone: "bg-slate",
+    image: "/images/uganda-chimpanzee.jpeg",
+    alt: "A chimpanzee sitting among green leaves",
+  },
+  {
+    slug: "kenya-family-safari",
+    title: "Kenya Family Safari",
+    destination: "Kenya",
+    days: 8,
+    summary: "A family-friendly journey across the Mara and the lakes.",
+    description:
+      "Designed with younger travellers in mind: shorter drives, activities for all ages, family-friendly camps and a guide who loves answering questions.",
+    includes: [
+      "Private vehicle and family guide",
+      "Seven nights in family-friendly lodges and camps",
+      "All meals and park fees",
+      "Junior ranger and nature activities",
+      "Internal flights",
+    ],
+    itinerary: [
+      {
+        day: "Days 1–2",
+        title: "Nairobi",
+        text: "A gentle start with a giraffe centre visit and an elephant orphanage stop.",
+      },
+      {
+        day: "Days 3–6",
+        title: "Masai Mara",
+        text: "Morning and afternoon drives, a village visit and a bush picnic.",
+      },
+      {
+        day: "Days 7–8",
+        title: "Lake and departure",
+        text: "A last night by a lake, with a boat trip, before flying home.",
+      },
+    ],
+    tone: "bg-teal",
+    image: "/images/kenya-giraffes-mara.jpeg",
+    alt: "Giraffes on the plains of the Masai Mara",
+  },
+  {
+    slug: "serengeti-and-zanzibar",
+    title: "Serengeti and Zanzibar",
+    destination: "Tanzania",
+    days: 10,
+    summary: "The migration, then a barefoot finish on the Indian Ocean.",
+    description:
+      "A classic Tanzanian pairing: a week on the plains with the herds and big cats, followed by three nights of rest on a private Zanzibar beach.",
+    includes: [
+      "Private guide and safari vehicle",
+      "Internal flights",
+      "Nine nights in camps and a beach villa",
+      "All meals on safari, breakfast on Zanzibar",
+      "Stone Town walking tour",
+    ],
+    itinerary: [
+      {
+        day: "Days 1–2",
+        title: "Arusha and Tarangire",
+        text: "Arrive in Tanzania and begin with the elephants of Tarangire.",
+      },
+      {
+        day: "Days 3–6",
+        title: "Serengeti",
+        text: "Follow the herds with a mobile or permanent camp and a sunrise balloon option.",
+      },
+      {
+        day: "Days 7–10",
+        title: "Zanzibar",
+        text: "Fly to the island for Stone Town, a spice farm and long beach days.",
+      },
+    ],
+    tone: "bg-saddle",
+    image: "/images/lion-savannah.jpeg",
+    alt: "A lion resting on the savannah",
+  },
 ];
 
 export const getJourney = (slug: string) => journeys.find((j) => j.slug === slug);

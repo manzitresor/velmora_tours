@@ -13,10 +13,11 @@ export const site = {
   phoneHref: "tel:+250786962330",
   nav: [
     { label: "Destinations", href: "/destinations" },
+    { label: "Experiences", href: "/experiences" },
     { label: "Journeys", href: "/journeys" },
+    { label: "Travel guide", href: "/travel-guide" },
     { label: "Journal", href: "/journal" },
     { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ],
 } as const;
 

@@ -28,7 +28,7 @@ export function Header() {
     >
       <div className="max-w-site mx-auto flex min-h-22 items-center justify-between gap-6 px-6 md:px-12 lg:px-20">
         <Logo light={light} />
-        <nav aria-label="Primary" className="hidden items-center gap-9 text-sm lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 text-sm xl:flex">
           {site.nav.map((item) => (
             <Link
               key={item.href}
@@ -47,7 +47,7 @@ export function Header() {
           href="/contact"
           className={cn(
             buttonStyles({ variant: "gold" }),
-            "hidden min-h-11 px-6 text-xs tracking-[0.18em] lg:inline-flex",
+            "hidden min-h-11 px-6 text-xs tracking-[0.18em] xl:inline-flex",
           )}
         >
           Send inquiry
@@ -55,7 +55,7 @@ export function Header() {
         <button
           type="button"
           className={cn(
-            "grid size-11 place-items-center lg:hidden",
+            "grid size-11 place-items-center xl:hidden",
             light ? "text-white" : "text-abyss",
           )}
           aria-expanded={open}
@@ -70,7 +70,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="bg-abyss flex flex-col gap-1 px-6 pb-8 lg:hidden"
+          className="bg-abyss flex flex-col gap-1 px-6 pb-8 xl:hidden"
         >
           {[...site.nav, { label: "Send inquiry", href: "/contact" }].map((item) => (
             <Link

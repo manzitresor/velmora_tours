@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { Photo } from "@/components/ui/photo";
+import { ImageHero } from "@/components/ui/image-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { journeys, getJourney } from "@/content/journeys";
 import { absoluteUrl } from "@/lib/site";
@@ -53,30 +53,30 @@ export default async function JourneyPage({ params }: PageProps<"/journeys/[slug
           },
         }}
       />
-      <section className="relative mx-3 flex min-h-[28rem] items-end overflow-hidden rounded-3xl text-white md:mx-4">
-        <Photo
-          src={j.image}
-          alt={j.alt}
-          tone={j.tone}
-          label="Photo"
-          priority
-          className="absolute inset-0"
-        />
-        <div aria-hidden className="from-abyss/85 to-abyss/10 absolute inset-0 bg-linear-to-t" />
-        <Container className="relative pb-16">
-          <p className="eyebrow text-gold-light">
-            {j.destination} · {j.days} days
-          </p>
-          <h1 className="mt-3 text-4xl md:text-6xl">{j.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/85">{j.summary}</p>
-        </Container>
-      </section>
+      <ImageHero
+        image={j.image}
+        alt={j.alt}
+        tone={j.tone}
+        eyebrow={`${j.destination} · ${j.days} days`}
+        title={j.title}
+        text={j.summary}
+        primary={{ label: "Enquire about this journey", href: "/contact" }}
+        secondary={{ label: "View itinerary", href: "#itinerary" }}
+        facts={[
+          { label: "Destination", value: j.destination },
+          { label: "Duration", value: `${j.days} days` },
+          { label: "Style", value: "Private and fully bespoke" },
+          { label: "Hosted by", value: "Your personal designer" },
+        ]}
+      />
 
       <section className="py-20">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="flex flex-col gap-10 lg:col-span-8">
             <p className="text-slate text-xl">{j.description}</p>
-            <h2 className="text-3xl">Itinerary</h2>
+            <h2 id="itinerary" className="scroll-mt-28 text-3xl">
+              Itinerary
+            </h2>
             <ol className="flex flex-col">
               {j.itinerary.map((i) => (
                 <li

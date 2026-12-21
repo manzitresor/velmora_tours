@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { ImageHero } from "@/components/ui/image-hero";
 import { Photo } from "@/components/ui/photo";
-import { ButtonLink } from "@/components/ui/button";
 import { CtaBand } from "@/components/sections/cta";
 import { promises } from "@/content/testimonials";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -71,29 +71,27 @@ export default function AboutPage() {
           url: `${site.url}/about`,
         }}
       />
+      <ImageHero
+        tall
+        image="/images/akagera-savannah.jpg"
+        alt="Wildlife on the savannah of Akagera National Park"
+        eyebrow="About Velmora"
+        title="Travel, designed with care"
+        text="Velmora Luxury Travel creates bespoke journeys across East Africa, each led by a personal travel designer from first conversation to final transfer."
+        primary={{ label: "Plan your journey", href: "/contact" }}
+        secondary={{ label: "How it works", href: "#how-it-works" }}
+      />
+
       <section className="py-20 md:py-24">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <SectionHeading eyebrow="About Velmora" title="Travel, designed with care" />
-            <p className="text-slate text-lg">
-              Velmora Luxury Travel creates bespoke journeys across East Africa. [YOUR STORY: who
-              you are, where you are based and why you do this.]
-            </p>
-            <p className="text-slate text-lg">
-              Every trip is led by a personal travel designer who stays with you from the first
-              conversation to the final transfer home.
-            </p>
-            <div>
-              <ButtonLink href="/contact">Plan your journey</ButtonLink>
-            </div>
-          </div>
-          <Photo
-            src="/images/akagera-savannah.jpg"
-            alt="Wildlife on the savannah of Akagera National Park"
-            tone="bg-teal"
-            className="aspect-4/3"
-            sizes="(min-width:1024px) 50vw, 100vw"
-          />
+        <Container className="mx-auto flex max-w-3xl flex-col gap-6">
+          <SectionHeading eyebrow="Our story" title="Why Velmora exists" />
+          <p className="text-slate text-lg">
+            [YOUR STORY: who you are, where you are based and why you do this.]
+          </p>
+          <p className="text-slate text-lg">
+            We believe the best journeys are unhurried, responsibly run and entirely personal, so
+            that the only thing left for you to do is look up and take it in.
+          </p>
         </Container>
       </section>
 
@@ -116,7 +114,9 @@ export default function AboutPage() {
 
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="How it works" title="From first call to final transfer" />
+          <div id="how-it-works" className="scroll-mt-28">
+            <SectionHeading eyebrow="How it works" title="From first call to final transfer" />
+          </div>
           <ol className="reveal-stagger grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s) => (
               <li key={s.n} className="border-line flex flex-col gap-3 border-t pt-6">

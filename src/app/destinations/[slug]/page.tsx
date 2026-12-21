@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
-import { Photo } from "@/components/ui/photo";
+import { ImageHero } from "@/components/ui/image-hero";
 import { JourneyCard } from "@/components/sections/journey-card";
 import { CtaBand } from "@/components/sections/cta";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -54,17 +54,11 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           url: absoluteUrl(`/destinations/${d.slug}`),
         }}
       />
-      <section className="relative mx-3 flex min-h-[28rem] items-end overflow-hidden rounded-3xl text-white md:mx-4">
-        <Photo
-          src={d.image}
-          alt={d.alt}
-          tone={d.tone}
-          label="Photo"
-          priority
-          className="absolute inset-0"
-        />
-        <div aria-hidden className="from-abyss/85 to-abyss/10 absolute inset-0 bg-linear-to-t" />
-        <Container className="relative pb-16">
+      <ImageHero
+        image={d.image}
+        alt={d.alt}
+        tone={d.tone}
+        top={
           <Breadcrumbs
             light
             items={[
@@ -75,10 +69,18 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
               { label: d.name },
             ]}
           />
-          <h1 className="mt-4 text-4xl md:text-6xl">{d.name}</h1>
-          <p className="mt-4 text-lg text-white/85">{d.tagline}</p>
-        </Container>
-      </section>
+        }
+        eyebrow={d.country ?? "East Africa"}
+        title={d.name}
+        text={d.tagline}
+        primary={{ label: `Plan a ${d.name} journey`, href: "/contact" }}
+        secondary={{ label: "All destinations", href: "/destinations" }}
+        facts={[
+          { label: "Best time", value: d.bestTime },
+          { label: "Where", value: d.country ? `${d.name}, ${d.country}` : "East Africa" },
+          { label: "Highlights", value: `${d.highlights.length} signature moments` },
+        ]}
+      />
 
       <section className="py-20">
         <Container className="grid gap-12 lg:grid-cols-12">

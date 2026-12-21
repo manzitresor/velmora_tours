@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImageHero } from "@/components/ui/image-hero";
 import { Container } from "@/components/ui/container";
 import { Photo } from "@/components/ui/photo";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -19,13 +20,19 @@ export default function DestinationsPage() {
 
   return (
     <main>
+      <ImageHero
+        tall
+        image="/images/hero-gorilla-silverback.jpg"
+        alt="A silverback gorilla resting among bamboo"
+        eyebrow="Destinations"
+        title="East Africa, beautifully"
+        text="Four countries, each with its own rhythm. Combine them, or choose one and go deep."
+        primary={{ label: "Plan your journey", href: "/contact" }}
+        secondary={{ label: "Signature journeys", href: "/journeys" }}
+      />
+
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-14">
-          <SectionHeading
-            eyebrow="Destinations"
-            title="East Africa, beautifully"
-            text="Four countries, each with its own rhythm. Combine them, or choose one and go deep."
-          />
           <ul className="reveal-stagger grid gap-x-8 gap-y-12 md:grid-cols-2">
             {countries.map((d) => (
               <li key={d.slug} className="group relative flex flex-col gap-4">

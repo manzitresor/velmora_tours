@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
-import { Photo } from "@/components/ui/photo";
+import { ImageHero } from "@/components/ui/image-hero";
 import { ExperienceCard } from "@/components/sections/experience-card";
 import { CtaBand } from "@/components/sections/cta";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -50,25 +50,23 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
           url: absoluteUrl(`/experiences/${e.slug}`),
         }}
       />
-      <section className="bg-abyss relative mx-3 flex min-h-[26rem] items-end overflow-hidden rounded-3xl text-white md:mx-4">
-        <Photo
-          src={e.image}
-          alt={e.alt}
-          tone={e.tone}
-          label="Photo"
-          priority
-          className="absolute inset-0"
-        />
-        <div aria-hidden className="from-abyss/90 to-abyss/20 absolute inset-0 bg-linear-to-t" />
-        <Container className="relative flex flex-col gap-4 pt-32 pb-14">
+      <ImageHero
+        image={e.image}
+        alt={e.alt}
+        tone={e.tone}
+        top={
           <Breadcrumbs
             light
             items={[{ label: "Experiences", href: "/experiences" }, { label: e.name }]}
           />
-          <h1 className="text-4xl md:text-6xl">{e.name}</h1>
-          <p className="max-w-2xl text-lg text-white/85">{e.tagline}</p>
-        </Container>
-      </section>
+        }
+        eyebrow="Experience"
+        title={e.name}
+        text={e.tagline}
+        primary={{ label: "Plan this experience", href: "/contact" }}
+        secondary={{ label: "All experiences", href: "/experiences" }}
+        facts={e.facts.slice(0, 3)}
+      />
 
       <section className="py-20">
         <Container className="grid gap-14 lg:grid-cols-12">

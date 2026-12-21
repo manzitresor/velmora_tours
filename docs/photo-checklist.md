@@ -33,5 +33,5 @@ Pages that still show a tinted placeholder instead of a photo. Save each file in
 
 - **Travel guide articles** "Visas and entry", "Health and safety" and "Money, tipping and connectivity" have no banner photo. They look fine without, but a photo helps sharing.
 - **Kenya giraffes** (`kenya-giraffes-mara.jpeg`) is only 1067 px wide and may look soft as a full-width banner. A larger version would help.
-- **Unused photos** already in the folder: the leopard (named Chitabe, which is in Botswana, so we left it out), `Giraffes-in-Akagera-National-Park.jpeg`, `GORILLA-1366x2048.jpeg`, `gorilla-trekking-in-Rwanda-1.jpeg`, `20230612_153741-1.jpeg`, `Elephant-pic-2.jpeg` and two Instagram screenshots. The Instagram screenshots should be replaced with original files before launch.
+- **Unused photos** already in the folder: the leopard (named Chitabe, which is in Botswana, so we left it out), `Giraffes-in-Akagera-National-Park.jpeg`, `GORILLA-1366x2048.jpeg`, `gorilla-trekking-in-Rwanda-1.jpeg`, `20230612_153741-1.jpeg` and two Instagram screenshots. The Instagram screenshots should be replaced with original files before launch.
 - **Open Graph share image** uses the hero gorilla photo. Regenerate it if you change the hero.

@@ -359,6 +359,136 @@ export const destinations: Destination[] = [
     image: "/images/kenya-giraffes-mara.jpeg",
     alt: "Giraffes on the Masai Mara plains",
   },
+
+  {
+    slug: "kibale-national-park",
+    name: "Kibale National Park",
+    kind: "place",
+    country: "Uganda",
+    tagline: "The chimpanzee capital of Africa",
+    intro:
+      "A lush tropical forest in western Uganda, Kibale shelters one of the highest densities of primates on the continent, including habituated chimpanzee communities that can be tracked on foot.",
+    highlights: [
+      {
+        title: "Chimpanzee tracking",
+        text: "Follow guides and trackers into the forest to find a habituated community, often within a few hours.",
+      },
+      {
+        title: "Eleven other primates",
+        text: "Red colobus, black-and-white colobus, L'Hoest's monkeys and more, easily seen on forest walks.",
+      },
+      {
+        title: "Bigodi Wetland Sanctuary",
+        text: "A community-run walk through papyrus and forest, excellent for birds and monkeys.",
+      },
+    ],
+    bestTime: "June to September and December to February",
+    tone: "bg-slate",
+    image: "/images/uganda-chimpanzee.jpeg",
+    alt: "A chimpanzee sitting among green leaves in the forest",
+  },
+  {
+    slug: "queen-elizabeth-national-park",
+    name: "Queen Elizabeth National Park",
+    kind: "place",
+    country: "Uganda",
+    tagline: "Tree-climbing lions and the Kazinga Channel",
+    intro:
+      "Uganda's most varied savannah park combines open plains, crater lakes and a wide channel that draws hippos, buffalo and elephants to its banks. It sits conveniently between Kibale and Bwindi.",
+    highlights: [
+      {
+        title: "Kazinga Channel boat safari",
+        text: "Glide past hippos, crocodiles, elephants and a huge variety of water birds on a private launch.",
+      },
+      {
+        title: "Ishasha tree-climbing lions",
+        text: "In the park's southern sector, lions are known to rest in the branches of fig trees.",
+      },
+      {
+        title: "Game drives",
+        text: "Dawn and dusk drives across the Kasenyi plains, with Uganda kob and buffalo in abundance.",
+      },
+    ],
+    bestTime: "June to September and December to February",
+    tone: "bg-saddle",
+  },
+  {
+    slug: "tarangire-national-park",
+    name: "Tarangire National Park",
+    kind: "place",
+    country: "Tanzania",
+    tagline: "Elephants and baobabs on the dry-season river",
+    intro:
+      "Tarangire is famous for its large elephant herds and its ancient baobab trees. In the dry season, wildlife gathers along the Tarangire River, making it one of northern Tanzania's finest places to watch animals.",
+    highlights: [
+      {
+        title: "Elephant herds",
+        text: "Some of the largest gatherings of elephants in Tanzania, especially from June to October.",
+      },
+      {
+        title: "Baobab landscapes",
+        text: "Giant, centuries-old trees dotting the plains, wonderful in the late-afternoon light.",
+      },
+      {
+        title: "Walking and night drives",
+        text: "Selected camps offer guided walks and night drives outside the park boundary.",
+      },
+    ],
+    bestTime: "June to October",
+    tone: "bg-saddle",
+    image: "/images/Elephant-pic-2.jpeg",
+    alt: "An elephant covered in red dust walking along a track",
+  },
+  {
+    slug: "zanzibar",
+    name: "Zanzibar",
+    kind: "place",
+    country: "Tanzania",
+    tagline: "Spice islands, white sand and Stone Town",
+    intro:
+      "A tropical finish after the plains: warm water, coral reefs, historic alleys and a long Swahili culture. Zanzibar is the natural end to a Tanzanian safari.",
+    highlights: [
+      {
+        title: "Stone Town",
+        text: "A UNESCO World Heritage old town of carved doors, markets, mosques and rooftop dinners.",
+      },
+      {
+        title: "Beaches and reefs",
+        text: "Private villas on white sand, with snorkelling, diving and sunset dhow trips.",
+      },
+      {
+        title: "Spice farms",
+        text: "Walk among clove, vanilla and cinnamon and taste the island's cooking at source.",
+      },
+    ],
+    bestTime: "June to October and December to February",
+    tone: "bg-teal",
+  },
+  {
+    slug: "nairobi",
+    name: "Nairobi",
+    kind: "place",
+    country: "Kenya",
+    tagline: "A safari gateway with wildlife on its doorstep",
+    intro:
+      "Kenya's capital is the starting point for most journeys, and it has more to offer than a transit stop. A national park sits at the edge of the city, and there are giraffes, orphaned elephants and excellent restaurants within easy reach.",
+    highlights: [
+      {
+        title: "Nairobi National Park",
+        text: "A wildlife reserve with the city skyline behind it, ideal for a first game drive.",
+      },
+      {
+        title: "Giraffe Centre and elephant orphanage",
+        text: "Close encounters with giraffes and rescued baby elephants, especially popular with families.",
+      },
+      {
+        title: "Karen and Nairobi dining",
+        text: "Leafy suburbs, craft shops and some of East Africa's best restaurants.",
+      },
+    ],
+    bestTime: "Year-round; January to February and June to October are driest",
+    tone: "bg-slate",
+  },
 ];
 
 export const getDestination = (slug: string) => destinations.find((d) => d.slug === slug);

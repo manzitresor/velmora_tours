@@ -50,7 +50,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
           url: absoluteUrl(`/experiences/${e.slug}`),
         }}
       />
-      <section className="bg-abyss relative flex min-h-[26rem] items-end overflow-hidden text-white">
+      <section className="bg-abyss relative mx-3 flex min-h-[26rem] items-end overflow-hidden rounded-3xl text-white md:mx-4">
         <Photo
           src={e.image}
           alt={e.alt}
@@ -81,7 +81,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
               Plan this experience
             </ButtonLink>
           </div>
-          <aside className="bg-sand border-saddle h-fit border-t-2 p-8 lg:col-span-5">
+          <aside className="bg-sand h-fit rounded-3xl p-8 lg:col-span-5">
             <h2 className="text-xl">At a glance</h2>
             <dl className="mt-6 flex flex-col gap-5">
               {e.facts.map((f) => (
@@ -100,10 +100,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
           <h2 className="text-3xl">What to expect</h2>
           <ol className="reveal-stagger grid gap-6 md:grid-cols-3">
             {e.expect.map((x, i) => (
-              <li
-                key={x.title}
-                className="border-saddle bg-ivory flex flex-col gap-3 border-t-2 p-7"
-              >
+              <li key={x.title} className="bg-ivory flex flex-col gap-3 rounded-3xl p-7">
                 <p className="eyebrow">Step {i + 1}</p>
                 <h3 className="text-xl">{x.title}</h3>
                 <p className="text-slate">{x.text}</p>

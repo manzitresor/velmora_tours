@@ -4,15 +4,15 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonStyles = cva(
-  "inline-flex min-h-13 items-center justify-center px-8 text-[13px] font-medium uppercase tracking-[0.2em] transition-colors disabled:opacity-50",
+  "inline-flex min-h-13 items-center justify-center rounded-full px-8 text-[13px] font-medium uppercase tracking-[0.14em] transition-colors disabled:opacity-50",
   {
     variants: {
       variant: {
         primary: "bg-abyss text-ivory hover:bg-teal",
         brown: "bg-saddle text-white hover:bg-abyss",
-        gold: "bg-gold-light text-abyss hover:bg-ivory",
+        gold: "bg-gold text-white hover:bg-[#a8430c]",
         outline: "border border-abyss text-abyss hover:bg-abyss hover:text-ivory",
-        "outline-light": "border border-gold-light text-white hover:bg-gold-light hover:text-abyss",
+        "outline-light": "border border-white/70 text-white hover:bg-white hover:text-abyss",
       },
     },
     defaultVariants: { variant: "primary" },

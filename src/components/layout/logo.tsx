@@ -9,14 +9,14 @@ export function Logo({ light, className }: { light?: boolean; className?: string
       className={cn("flex items-center gap-3", className)}
     >
       <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="22.5" fill="none" stroke={light ? "#d9b97c" : "#b8935a"} />
+        <circle cx="24" cy="24" r="22.5" fill="none" stroke={light ? "#a9d1a4" : "#3d6b52"} />
         <text
           x="24"
           y="32"
           textAnchor="middle"
           fontFamily="var(--font-cinzel)"
           fontSize="26"
-          fill={light ? "#fff" : "#051e23"}
+          fill={light ? "#fff" : "#103427"}
         >
           V
         </text>

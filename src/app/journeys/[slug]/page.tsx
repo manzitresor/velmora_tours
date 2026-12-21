@@ -53,7 +53,7 @@ export default async function JourneyPage({ params }: PageProps<"/journeys/[slug
           },
         }}
       />
-      <section className="relative flex min-h-[28rem] items-end overflow-hidden text-white">
+      <section className="relative mx-3 flex min-h-[28rem] items-end overflow-hidden rounded-3xl text-white md:mx-4">
         <Photo
           src={j.image}
           alt={j.alt}

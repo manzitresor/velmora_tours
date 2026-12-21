@@ -97,10 +97,7 @@ export default function StaysPage() {
           <h2 className="text-3xl">What we look for</h2>
           <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {criteria.map((c) => (
-              <li
-                key={c.title}
-                className="border-saddle bg-ivory flex flex-col gap-3 border-t-2 p-7"
-              >
+              <li key={c.title} className="bg-ivory flex flex-col gap-3 rounded-3xl p-7">
                 <h3 className="text-xl">{c.title}</h3>
                 <p className="text-slate">{c.text}</p>
               </li>

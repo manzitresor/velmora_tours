@@ -104,7 +104,7 @@ export default function AboutPage() {
             {values.map((v) => (
               <li
                 key={v.title}
-                className="border-saddle flex flex-col gap-3 border-t-2 bg-white p-8"
+                className="border-line flex flex-col gap-3 rounded-3xl border bg-white p-8"
               >
                 <h3 className="text-xl">{v.title}</h3>
                 <p className="text-slate">{v.text}</p>
@@ -131,15 +131,12 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-abyss py-20 text-white md:py-24">
+      <section className="bg-abyss mx-3 rounded-3xl py-20 text-white md:mx-4 md:py-24">
         <Container className="flex flex-col gap-12">
           <SectionHeading light eyebrow="At your service" title="What every journey includes" />
           <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p) => (
-              <li
-                key={p.title}
-                className="border-gold-light bg-teal flex flex-col gap-3 border-t-2 p-8"
-              >
+              <li key={p.title} className="bg-teal flex flex-col gap-3 rounded-3xl p-8">
                 <p className="eyebrow text-gold-light">{p.kicker}</p>
                 <h3 className="text-xl">{p.title}</h3>
                 <p className="text-white/80">{p.text}</p>

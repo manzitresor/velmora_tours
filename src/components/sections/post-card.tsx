@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowDot } from "@/components/ui/pill-link";
 import { Photo } from "@/components/ui/photo";
 import { formatDate, type Post } from "@/content/posts";
 
@@ -16,11 +17,14 @@ export function PostCard({ post }: { post: Post }) {
       <p className="text-saddle text-sm">
         <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.category}
       </p>
-      <h3 className="text-2xl leading-snug md:text-[1.75rem]">
-        <Link href={`/journal/${post.slug}`} className="after:absolute after:inset-0">
-          {post.title}
-        </Link>
-      </h3>
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="text-2xl leading-snug md:text-[1.75rem]">
+          <Link href={`/journal/${post.slug}`} className="after:absolute after:inset-0">
+            {post.title}
+          </Link>
+        </h3>
+        <ArrowDot />
+      </div>
       <p className="text-slate">{post.excerpt}</p>
     </article>
   );

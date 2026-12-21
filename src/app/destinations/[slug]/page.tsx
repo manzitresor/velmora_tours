@@ -54,7 +54,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           url: absoluteUrl(`/destinations/${d.slug}`),
         }}
       />
-      <section className="relative flex min-h-[28rem] items-end overflow-hidden text-white">
+      <section className="relative mx-3 flex min-h-[28rem] items-end overflow-hidden rounded-3xl text-white md:mx-4">
         <Photo
           src={d.image}
           alt={d.alt}
@@ -94,10 +94,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           </div>
           <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:col-span-7">
             {d.highlights.map((h) => (
-              <li
-                key={h.title}
-                className="border-saddle bg-sand flex flex-col gap-3 border-t-2 p-7"
-              >
+              <li key={h.title} className="bg-sand flex flex-col gap-3 rounded-3xl p-7">
                 <h2 className="text-xl">{h.title}</h2>
                 <p className="text-slate">{h.text}</p>
               </li>
@@ -114,7 +111,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
               {places.map((x) => (
                 <li
                   key={x.slug}
-                  className="group border-saddle bg-ivory relative flex flex-col gap-2 border-t-2 p-7"
+                  className="group bg-ivory relative flex flex-col gap-2 rounded-3xl p-7"
                 >
                   <h3 className="text-xl">
                     <Link href={`/destinations/${x.slug}`} className="after:absolute after:inset-0">

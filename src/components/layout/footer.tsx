@@ -9,7 +9,7 @@ const colTitle = "mb-3 text-xs font-medium tracking-[0.24em] text-gold-light upp
 
 export function Footer() {
   return (
-    <footer className="bg-abyss text-white/80">
+    <footer className="bg-abyss mx-3 mt-12 mb-3 rounded-3xl text-white/80 md:mx-4 md:mb-4">
       <Container className="flex flex-col gap-12 py-16">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="max-w-sm">

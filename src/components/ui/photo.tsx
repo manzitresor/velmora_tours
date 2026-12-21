@@ -23,7 +23,7 @@ export function Photo({
   className,
 }: PhotoProps) {
   return (
-    <div className={cn("relative overflow-hidden", tone, className)}>
+    <div className={cn("relative overflow-hidden rounded-3xl", tone, className)}>
       {src ? (
         <Image
           src={src}

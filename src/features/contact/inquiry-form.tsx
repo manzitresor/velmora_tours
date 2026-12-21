@@ -9,7 +9,7 @@ import { sendInquiry } from "./actions";
 import { inquirySchema, type InquiryInput } from "./schema";
 
 const field =
-  "h-13 w-full rounded-xs border border-line bg-white px-4 text-abyss focus:border-abyss";
+  "h-13 w-full rounded-xl border border-line bg-white px-4 text-abyss focus:border-abyss";
 const label = "mb-2 block text-xs font-medium tracking-[0.2em] text-saddle uppercase";
 
 export function InquiryForm() {
@@ -32,7 +32,7 @@ export function InquiryForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="bg-sand p-10">
+      <div role="status" className="bg-sand rounded-3xl p-10">
         <h2 className="text-2xl">Thank you</h2>
         <p className="text-slate mt-3">A travel designer will reply within 24 hours.</p>
       </div>

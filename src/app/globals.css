@@ -2,16 +2,17 @@
 
 /* Velmora design tokens — mirrors the Design System canvas */
 @theme {
-  --color-abyss: #051e23;
-  --color-teal: #1c4b56;
-  --color-ivory: #faf6ee;
-  --color-sand: #f4ede2;
-  --color-gold: #b8935a;
-  --color-gold-light: #d9b97c;
-  --color-saddle: #6d4725;
-  --color-terracotta: #b5562f;
-  --color-slate: #3d5258;
-  --color-line: #e4dac6;
+  --color-abyss: #103427;
+  --color-teal: #1d5240;
+  --color-ivory: #f4f8f3;
+  --color-sand: #e7f0e4;
+  --color-gold: #c4500f;
+  --color-gold-light: #f4a261;
+  --color-mint: #a9d1a4;
+  --color-saddle: #3d6b52;
+  --color-terracotta: #c4500f;
+  --color-slate: #3e5a4b;
+  --color-line: #cfe0ca;
 
   --font-display: var(--font-cinzel), "Times New Roman", serif;
   --font-sans: var(--font-lexend), system-ui, sans-serif;
@@ -19,7 +20,7 @@
   --tracking-eyebrow: 0.26em;
   --tracking-button: 0.2em;
 
-  --shadow-lift: 0 18px 40px -16px rgb(5 30 35 / 0.28);
+  --shadow-lift: 0 18px 40px -16px rgb(16 52 39 / 0.3);
 
   --container-site: 90rem;
 }
@@ -117,16 +118,6 @@ html {
   }
 }
 
-/* Home header floats over the hero and fades to solid as you scroll. */
-.header-fade::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-abyss);
-  opacity: 0.94;
-}
-
 .scroll-progress {
   display: none;
   position: fixed;
@@ -163,18 +154,6 @@ html {
   }
 
   @supports (animation-timeline: scroll()) {
-    .header-fade::before {
-      opacity: 0;
-      animation: header-bg linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 140px;
-    }
-    /* Hero photo drifts slower than the page (the hero sits at the top of the page). */
-    .hero-parallax {
-      animation: drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 700px;
-    }
     .scroll-progress {
       display: block;
       animation: grow-x linear both;

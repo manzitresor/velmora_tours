@@ -1,88 +1,110 @@
 import Link from "next/link";
+import { ArrowUp, Mail, Phone } from "lucide-react";
 import { CopyrightYear } from "./copyright-year";
+import { Logo } from "./logo";
 import { site } from "@/lib/site";
 import { destinations } from "@/content/destinations";
 import { experiences } from "@/content/experiences";
 import { Container } from "@/components/ui/container";
 
-const colTitle = "mb-3 text-xs font-medium tracking-[0.24em] text-gold-light uppercase";
+const colTitle = "mb-5 text-xs font-medium tracking-[0.24em] text-gold-light uppercase";
+const link = "py-1 transition-colors hover:text-white";
+
+const columns = [
+  {
+    title: "Destinations",
+    links: destinations
+      .filter((d) => d.kind !== "place")
+      .map((d) => ({ label: d.name, href: `/destinations/${d.slug}` })),
+  },
+  {
+    title: "Experiences",
+    links: experiences.slice(0, 5).map((e) => ({ label: e.name, href: `/experiences/${e.slug}` })),
+  },
+  {
+    title: "Plan your trip",
+    links: [
+      { label: "Journeys", href: "/journeys" },
+      { label: "Stays", href: "/stays" },
+      { label: "Travel guide", href: "/travel-guide" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    title: "Velmora",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Journal", href: "/journal" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-abyss mx-3 mt-12 mb-3 rounded-3xl text-white/80 md:mx-4 md:mb-4">
-      <Container className="flex flex-col gap-12 py-16">
-        <div className="flex flex-wrap justify-between gap-12">
-          <div className="max-w-sm">
-            <p className="font-display text-2xl tracking-[0.3em] text-white">VELMORA</p>
-            <p className="font-display text-gold-light mt-4 text-sm tracking-wider uppercase">
+    <footer className="bg-abyss mx-3 mt-12 mb-3 overflow-hidden rounded-3xl text-white/75 md:mx-4 md:mb-4">
+      <Container className="py-14 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Brand and contact */}
+          <div className="flex flex-col gap-6 lg:col-span-4">
+            <Logo light />
+            <p className="font-display text-gold-light text-sm tracking-wider uppercase">
               {site.slogan}
             </p>
-            <p className="mt-4 text-sm">{site.description}</p>
+            <p className="max-w-sm text-sm leading-relaxed">{site.description}</p>
+            <ul className="flex flex-col gap-3 text-sm">
+              <li className="flex items-center gap-3">
+                <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                  <Phone aria-hidden className="size-4" />
+                </span>
+                <a href={site.phoneHref} className="hover:text-white">
+                  {site.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                  <Mail aria-hidden className="size-4" />
+                </span>
+                <span>{site.email}</span>
+              </li>
+            </ul>
           </div>
-          <div className="flex flex-wrap gap-x-14 gap-y-10 text-sm leading-8">
-            <nav aria-label="Destinations" className="flex flex-col">
-              <h2 className={colTitle}>Destinations</h2>
-              {destinations
-                .filter((d) => d.kind !== "place")
-                .map((d) => (
-                  <Link key={d.slug} href={`/destinations/${d.slug}`} className="hover:text-white">
-                    {d.name}
+
+          {/* Link columns */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 text-sm sm:grid-cols-4 lg:col-span-8 lg:pl-8">
+            {columns.map((c) => (
+              <nav key={c.title} aria-label={c.title} className="flex flex-col">
+                <h2 className={colTitle}>{c.title}</h2>
+                {c.links.map((l) => (
+                  <Link key={l.href} href={l.href} className={link}>
+                    {l.label}
                   </Link>
                 ))}
-            </nav>
-            <nav aria-label="Experiences" className="flex flex-col">
-              <h2 className={colTitle}>Experiences</h2>
-              {experiences.slice(0, 6).map((e) => (
-                <Link key={e.slug} href={`/experiences/${e.slug}`} className="hover:text-white">
-                  {e.name}
-                </Link>
-              ))}
-            </nav>
-            <nav aria-label="Plan your trip" className="flex flex-col">
-              <h2 className={colTitle}>Plan your trip</h2>
-              <Link href="/journeys" className="hover:text-white">
-                Journeys
-              </Link>
-              <Link href="/stays" className="hover:text-white">
-                Stays
-              </Link>
-              <Link href="/travel-guide" className="hover:text-white">
-                Travel guide
-              </Link>
-              <Link href="/faq" className="hover:text-white">
-                FAQ
-              </Link>
-              <Link href="/contact" className="hover:text-white">
-                Contact
-              </Link>
-            </nav>
-            <nav aria-label="Company" className="flex flex-col">
-              <h2 className={colTitle}>Velmora</h2>
-              <Link href="/about" className="hover:text-white">
-                About
-              </Link>
-              <Link href="/journal" className="hover:text-white">
-                Journal
-              </Link>
-              <Link href="/privacy" className="hover:text-white">
-                Privacy
-              </Link>
-              <Link href="/terms" className="hover:text-white">
-                Terms
-              </Link>
-            </nav>
-            <div className="flex flex-col">
-              <h2 className={colTitle}>Speak to a designer</h2>
-              <span>{site.email}</span>
-              <a href={site.phoneHref} className="hover:text-white">
-                {site.phone}
-              </a>
-            </div>
+              </nav>
+            ))}
           </div>
         </div>
-        <p className="border-gold-light/30 border-t pt-6 text-xs text-white/60">
-          © <CopyrightYear /> {site.name}. All rights reserved.
-        </p>
+
+        {/* Bottom bar */}
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60">
+          <p>
+            © <CopyrightYear /> {site.name}. All rights reserved.
+          </p>
+          <nav aria-label="Legal" className="flex gap-6">
+            <Link href="/privacy" className="hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-white">
+              Terms
+            </Link>
+          </nav>
+          <a
+            href="#top"
+            className="hover:text-abyss flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 transition-colors hover:bg-white"
+          >
+            Back to top <ArrowUp aria-hidden className="size-3.5" />
+          </a>
+        </div>
       </Container>
     </footer>
   );

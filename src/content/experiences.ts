@@ -54,8 +54,8 @@ export const experiences: Experience[] = [
     ],
     where: ["rwanda", "volcanoes-national-park", "uganda", "bwindi-impenetrable-forest"],
     tone: "bg-teal",
-    image: "/images/volcano-gorilla-trekking.jpeg",
-    alt: "Close-up of a mountain gorilla looking toward the camera",
+    image: "/images/hero-gorilla-silverback.jpg",
+    alt: "A mountain gorilla sitting among bamboo in Volcanoes National Park",
   },
   {
     slug: "chimpanzee-tracking",

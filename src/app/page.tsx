@@ -1,306 +1,200 @@
-import Link from "next/link";
+import {
+  BedDouble,
+  HeartPulse,
+  Leaf,
+  Luggage,
+  MessagesSquare,
+  Phone,
+  Stamp,
+  Sun,
+  Wallet,
+} from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { Photo } from "@/components/ui/photo";
-import { ArrowDot, PillLink } from "@/components/ui/pill-link";
-import { SectionHeading, Stars } from "@/components/ui/section-heading";
-import { JourneyCard } from "@/components/sections/journey-card";
-import { ExperienceCard } from "@/components/sections/experience-card";
-import { GuideCard } from "@/components/sections/guide-card";
-import { PostCard } from "@/components/sections/post-card";
-import { FaqList } from "@/components/sections/faq-list";
+import { ImageHero } from "@/components/ui/image-hero";
 import { CtaBand } from "@/components/sections/cta";
+import { DestinationCard } from "@/components/sections/destination-card";
+import { ExperienceCard } from "@/components/sections/experience-card";
+import { Gallery } from "@/components/sections/gallery";
+import { InfoRows } from "@/components/sections/info-rows";
+import { JourneyCard } from "@/components/sections/journey-card";
+import { PostCard } from "@/components/sections/post-card";
+import { QuoteBand } from "@/components/sections/quote-band";
+import { Split } from "@/components/sections/split";
 import { destinations } from "@/content/destinations";
 import { experiences } from "@/content/experiences";
-import { faqGroups } from "@/content/faq";
-import { guides } from "@/content/guide";
 import { journeys } from "@/content/journeys";
 import { posts } from "@/content/posts";
-import { promises, testimonials } from "@/content/testimonials";
-import { site } from "@/lib/site";
+import { testimonials } from "@/content/testimonials";
 
-const moments = [
+const gallery = [
+  {
+    src: "/images/hero-gorilla-silverback.jpg",
+    alt: "A mountain gorilla sitting among bamboo in Volcanoes National Park",
+  },
+  { src: "/images/lion-savannah.jpeg", alt: "A lion walking towards the camera at dusk" },
   { src: "/images/golden-monkey.jpeg", alt: "A golden monkey looking into the camera" },
+  {
+    src: "/images/akagera-elephant.jpeg",
+    alt: "An elephant standing at the water's edge among papyrus",
+  },
   {
     src: "/images/colobus-monkeys.jpeg",
     alt: "Two colobus monkeys perched on a branch in Nyungwe",
   },
-  { src: "/images/elephant-dust-bath.jpeg", alt: "An elephant throwing red dust over its back" },
   {
     src: "/images/intore-dancers.jpeg",
     alt: "Intore dancers in a traditional Rwandan performance",
   },
 ];
 
-const steps = [
+const planning = [
+  { label: "When to travel", href: "/travel-guide/best-time-to-visit-east-africa", icon: Sun },
+  { label: "Places to stay", href: "/stays", icon: BedDouble },
+  { label: "Visas and entry", href: "/travel-guide/visas-and-entry", icon: Stamp },
+  { label: "What to pack", href: "/travel-guide/what-to-pack", icon: Luggage },
+  { label: "Health and safety", href: "/travel-guide/health-and-safety", icon: HeartPulse },
   {
-    n: "01",
-    title: "Listen",
-    text: "A short conversation about what you love, who is travelling and how you like to move.",
+    label: "Money and tipping",
+    href: "/travel-guide/money-tipping-and-connectivity",
+    icon: Wallet,
   },
-  {
-    n: "02",
-    title: "Design",
-    text: "Within 24 hours, a first sketch of your journey, refined with you until it feels right.",
-  },
-  {
-    n: "03",
-    title: "Host",
-    text: "Private guides, seamless transfers and a designer reachable around the clock.",
-  },
-  {
-    n: "04",
-    title: "Remember",
-    text: "A thoughtful farewell and the small details that make a journey last.",
-  },
+  { label: "Common questions", href: "/faq", icon: MessagesSquare },
+  { label: "Speak to a designer", href: "/contact", icon: Phone },
 ];
 
 export default function HomePage() {
   const countries = destinations.filter((d) => d.kind !== "place");
-  const featured = journeys.slice(0, 3);
-  const faqs = faqGroups.flatMap((g) => g.items).slice(0, 6);
 
   return (
     <main>
-      <section className="relative overflow-hidden pt-8 pb-20 md:pt-14 md:pb-28">
-        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,38rem)_minmax(0,1fr)] lg:gap-10">
-          <div className="enter flex flex-col items-center gap-7 text-center lg:col-start-2 lg:row-start-1">
-            <Stars className="text-gold" />
-            <h1 className="text-4xl md:text-6xl">
-              Beyond Travel,
-              <br />
-              <span className="text-gold">Into Luxury.</span>
-            </h1>
-            <p className="text-slate max-w-xl text-lg">
-              Bespoke journeys through East Africa&rsquo;s wildest and most beautiful places,
-              designed around you and hosted from first call to final transfer.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <ButtonLink href="/journeys" variant="gold">
-                Explore journeys
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="outline">
-                Tailor your trip
-              </ButtonLink>
+      <ImageHero
+        full
+        image="/images/nyungwe-canopy-walk.jpeg"
+        alt="The canopy walkway above Nyungwe Forest, with misty hills beyond"
+        title="Beyond travel, into luxury"
+        text="Private journeys through East Africa, designed around you"
+      />
+
+      <div className="flex flex-col gap-24 py-24 md:gap-28 md:py-32">
+        <Split
+          title="It begins with listening"
+          image="/images/gorilla-mother-and-infant.jpeg"
+          alt="A mountain gorilla mother holding her infant"
+        >
+          <p>
+            Before a route or a lodge, there is a conversation. What you love, who is coming with
+            you, how early you like to wake. From that, one designer sketches a journey that could
+            belong to nobody else.
+          </p>
+          <p>
+            Then the forest does the rest. An hour with a gorilla family passes slowly, and stays
+            with you for a long time.
+          </p>
+          <ButtonLink href="/about" variant="outline">
+            How we work
+          </ButtonLink>
+        </Split>
+
+        <Split
+          reverse
+          title="Rooms worth returning to"
+          image="/images/rwanda-forest-lodge.jpeg"
+          alt="Thatched forest lodge among the hills of Rwanda at dusk"
+        >
+          <p>
+            We choose lodges and camps we know and trust: close to the trailhead, genuinely hosted,
+            and quiet enough to hear the forest at night.
+          </p>
+          <p>
+            Your designer suggests the right one for your dates, then arranges the small things
+            before you think to ask.
+          </p>
+          <ButtonLink href="/stays" variant="outline">
+            Where you will stay
+          </ButtonLink>
+        </Split>
+
+        <Gallery title="Step into East Africa" images={gallery} />
+
+        <section>
+          <Container className="flex flex-col gap-10">
+            <h2 className="text-4xl">What to see and do</h2>
+            <div className="reveal-stagger grid grid-cols-2 gap-x-5 gap-y-9 md:gap-x-7 lg:grid-cols-4">
+              {experiences.slice(0, 8).map((e) => (
+                <ExperienceCard key={e.slug} experience={e} brief />
+              ))}
             </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4 lg:contents">
-            <Photo
-              src="/images/hero-gorilla-silverback.jpg"
-              alt="A mountain gorilla sitting among bamboo in Volcanoes National Park"
-              tone="bg-teal"
-              priority
-              sizes="(min-width:1024px) 28vw, 45vw"
-              className="aspect-4/5 lg:col-start-1 lg:row-start-1 lg:-mt-8 lg:self-start"
-            />
-            <Photo
-              src="/images/akagera-elephant.jpeg"
-              alt="An elephant walking across the Akagera savannah"
-              tone="bg-saddle"
-              sizes="(min-width:1024px) 28vw, 45vw"
-              className="aspect-4/5 translate-y-6 lg:col-start-3 lg:row-start-1 lg:mt-24 lg:translate-y-0 lg:self-end"
-            />
-          </div>
-        </Container>
-      </section>
+            <ButtonLink href="/experiences" variant="outline" className="self-start">
+              All experiences
+            </ButtonLink>
+          </Container>
+        </section>
 
-      <section className="py-24">
-        <Container className="flex flex-col gap-14">
-          <SectionHeading
-            eyebrow="Why Velmora"
-            title="Excellence, hosted personally"
-            text="Every journey should be as unique as you are. We listen first, then design something that feels entirely your own."
-          />
-          <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {promises.map((p) => (
-              <li key={p.title} className="bg-sand flex flex-col gap-3 rounded-3xl p-8">
-                <p className="eyebrow">{p.kicker}</p>
-                <h3 className="text-xl">{p.title}</h3>
-                <p className="text-slate">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+        <section>
+          <Container className="flex flex-col gap-8">
+            <h2 className="text-4xl">Planning your trip</h2>
+            <InfoRows items={planning} />
+          </Container>
+        </section>
 
-      <section className="bg-sand py-24">
-        <Container className="flex flex-col gap-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Destinations" title="Places worth the long way round" />
-            <PillLink href="/destinations">All destinations</PillLink>
-          </div>
-          <ul className="reveal-stagger grid gap-6 md:grid-cols-2">
-            {countries.map((d) => (
-              <li
-                key={d.slug}
-                className="group relative min-h-96 overflow-hidden rounded-3xl text-white"
-              >
-                <Photo
-                  src={d.image}
-                  alt={d.alt}
-                  tone={d.tone}
-                  sizes="(min-width:768px) 50vw, 100vw"
-                  className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden
-                  className="from-abyss/85 absolute inset-0 bg-linear-to-t to-transparent"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-8">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-2xl">
-                      <Link
-                        href={`/destinations/${d.slug}`}
-                        className="after:absolute after:inset-0"
-                      >
-                        {d.name}
-                      </Link>
-                    </h3>
-                    <p className="text-white/85">{d.tagline}</p>
-                  </div>
-                  <ArrowDot />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+        <Split
+          title="Leaving it as we found it"
+          image="/images/colobus-monkeys.jpeg"
+          alt="Two colobus monkeys perched on a branch in Nyungwe"
+        >
+          <p>
+            The places we love are fragile. We favour lodges and guides that employ locally and
+            invest in the parks and communities around them, so your visit gives something back.
+          </p>
+          <ButtonLink href="/travel-guide/responsible-travel" variant="outline">
+            <Leaf aria-hidden className="mr-2 size-4" />
+            Travelling responsibly
+          </ButtonLink>
+        </Split>
+      </div>
 
-      <section className="py-24">
-        <Container className="flex flex-col gap-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Experiences"
-              title="Moments worth travelling for"
-              text="Time with gorillas, chimpanzees and the Big Five, wrapped in culture, forest and lake."
-            />
-            <PillLink href="/experiences">All experiences</PillLink>
-          </div>
-          <div className="reveal-stagger grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {experiences.slice(0, 6).map((e) => (
-              <ExperienceCard key={e.slug} experience={e} />
-            ))}
-          </div>
-        </Container>
-      </section>
+      <QuoteBand quotes={testimonials} />
 
-      <section className="bg-sand py-24">
-        <Container className="flex flex-col gap-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Signature journeys"
-              title="Three ways to begin"
-              text="Each one is a starting point, never a package. Your designer reshapes every detail."
-            />
-            <PillLink href="/journeys">All journeys</PillLink>
-          </div>
-          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
-            {featured.map((j) => (
-              <JourneyCard key={j.slug} journey={j} />
-            ))}
-          </div>
-        </Container>
-      </section>
+      <div className="flex flex-col gap-24 py-24 md:gap-28 md:py-32">
+        <section>
+          <Container className="flex flex-col gap-10">
+            <h2 className="text-4xl">Where we travel</h2>
+            <div className="reveal-stagger grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+              {countries.map((d) => (
+                <DestinationCard key={d.slug} destination={d} />
+              ))}
+            </div>
+          </Container>
+        </section>
 
-      <section className="py-24">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading
-            eyebrow="How it works"
-            title="From first call to final transfer"
-            text="One designer, one conversation and a journey that is entirely yours."
-          />
-          <ol className="reveal-stagger grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((st) => (
-              <li key={st.n} className="border-line flex flex-col gap-3 border-t pt-6">
-                <span className="font-display text-gold text-3xl">{st.n}</span>
-                <h3 className="text-xl">{st.title}</h3>
-                <p className="text-slate">{st.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+        <section>
+          <Container className="flex flex-col gap-10">
+            <h2 className="text-4xl">Journeys to begin from</h2>
+            <div className="reveal-stagger grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+              {journeys.slice(0, 4).map((j) => (
+                <JourneyCard key={j.slug} journey={j} />
+              ))}
+            </div>
+            <ButtonLink href="/journeys" variant="outline" className="self-start">
+              All journeys
+            </ButtonLink>
+          </Container>
+        </section>
 
-      <section className="bg-sand py-24">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="Wild encounters" title="Moments you carry home" />
-          <ul className="reveal-stagger grid grid-cols-2 gap-4 md:grid-cols-4">
-            {moments.map((m) => (
-              <li key={m.src}>
-                <Photo
-                  src={m.src}
-                  alt={m.alt}
-                  sizes="(min-width:768px) 25vw, 50vw"
-                  className="aspect-3/4"
-                />
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="bg-abyss mx-3 rounded-3xl py-24 text-white md:mx-4">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading light eyebrow="Guest voices" title="Loved by travellers" />
-          <div className="reveal-stagger grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <figure key={i} className="bg-teal flex flex-col gap-5 rounded-3xl p-8">
-                <Stars className="text-gold-light" />
-                <blockquote className="text-lg">&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption className="flex flex-col">
-                  <span className="font-display uppercase">{t.name}</span>
-                  <span className="text-gold-light text-sm">{t.context}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-24">
-        <Container className="flex flex-col gap-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="The Journal" title="Stories from the field" />
-            <PillLink href="/journal">Read the journal</PillLink>
-          </div>
-          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
-            {posts.slice(0, 3).map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-sand py-24">
-        <Container className="flex flex-col gap-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Travel guide"
-              title="Plan with confidence"
-              text="When to go, what to pack, visas and health, answered plainly."
-            />
-            <PillLink href="/travel-guide">Full guide</PillLink>
-          </div>
-          <div className="reveal-stagger grid gap-6 md:grid-cols-3">
-            {guides.slice(0, 3).map((g) => (
-              <GuideCard key={g.slug} guide={g} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-24">
-        <Container className="flex max-w-4xl flex-col gap-10">
-          <SectionHeading eyebrow="FAQ" title="Good questions" />
-          <FaqList items={faqs} />
-          <PillLink href="/faq" className="self-start">
-            All questions
-          </PillLink>
-        </Container>
-      </section>
+        <section>
+          <Container className="flex flex-col gap-10">
+            <h2 className="text-4xl">From the journal</h2>
+            <div className="reveal-stagger grid gap-x-7 gap-y-12 md:grid-cols-3">
+              {posts.slice(0, 3).map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      </div>
 
       <CtaBand />
-      <p className="sr-only">{site.slogan}</p>
     </main>
   );
 }

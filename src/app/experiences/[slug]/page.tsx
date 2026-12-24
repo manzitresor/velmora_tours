@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { ButtonLink } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
 import { ImageHero } from "@/components/ui/image-hero";
 import { ExperienceCard } from "@/components/sections/experience-card";
+import { StickyBar } from "@/components/sections/sticky-bar";
 import { CtaBand } from "@/components/sections/cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { destinations } from "@/content/destinations";
@@ -34,7 +35,7 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
   const e = getExperience(slug);
   if (!e) notFound();
   const places = destinations.filter((d) => e.where.includes(d.slug));
-  const more = experiences.filter((x) => x.slug !== e.slug).slice(0, 3);
+  const more = experiences.filter((x) => x.slug !== e.slug).slice(0, 4);
 
   return (
     <main>
@@ -47,105 +48,105 @@ export default async function ExperiencePage({ params }: PageProps<"/experiences
           url: absoluteUrl(`/experiences/${e.slug}`),
         }}
       />
-      <ImageHero
-        image={e.image}
-        alt={e.alt}
-        tone={e.tone}
-        top={
+      <ImageHero full image={e.image} alt={e.alt} tone={e.tone} title={e.name} text={e.tagline} />
+
+      <div>
+        <Container className="pt-8">
           <Breadcrumbs
-            light
             items={[{ label: "Experiences", href: "/experiences" }, { label: e.name }]}
           />
-        }
-        eyebrow="Experience"
-        title={e.name}
-        text={e.tagline}
-        primary={{ label: "Plan this experience", href: "/contact" }}
-        secondary={{ label: "All experiences", href: "/experiences" }}
-        facts={e.facts.slice(0, 3)}
-      />
+        </Container>
 
-      <section className="py-20">
-        <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="text-slate flex flex-col gap-6 text-lg lg:col-span-7">
-            <p className="text-abyss text-xl">{e.intro}</p>
-            {e.story.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <ButtonLink href="/contact" className="mt-2 self-start">
-              Plan this experience
-            </ButtonLink>
-          </div>
-          <aside className="bg-sand h-fit rounded-3xl p-8 lg:col-span-5">
-            <h2 className="text-xl">At a glance</h2>
-            <dl className="mt-6 flex flex-col gap-5">
+        <Container className="flex flex-col gap-20 py-20 md:gap-28 md:py-24">
+          <section className="grid gap-14 lg:grid-cols-12">
+            <div className="text-slate flex flex-col gap-6 text-lg lg:col-span-6">
+              <h2 className="text-abyss text-3xl leading-snug">{e.intro}</h2>
+              {e.story.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <dl className="lg:col-span-5 lg:col-start-8">
               {e.facts.map((f) => (
-                <div key={f.label} className="border-line border-b pb-4 last:border-0">
+                <div key={f.label} className="border-line border-b py-4 first:pt-0">
                   <dt className="eyebrow">{f.label}</dt>
-                  <dd className="text-slate mt-1">{f.value}</dd>
+                  <dd>{f.value}</dd>
                 </div>
               ))}
             </dl>
-          </aside>
-        </Container>
-      </section>
+          </section>
 
-      <section className="bg-sand py-20">
-        <Container className="flex flex-col gap-10">
-          <h2 className="text-3xl">What to expect</h2>
-          <ol className="reveal-stagger grid gap-6 md:grid-cols-3">
-            {e.expect.map((x, i) => (
-              <li key={x.title} className="bg-ivory flex flex-col gap-3 rounded-3xl p-7">
-                <p className="eyebrow">Step {i + 1}</p>
-                <h3 className="text-xl">{x.title}</h3>
-                <p className="text-slate">{x.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section className="py-20">
-        <Container className="grid gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <h2 className="text-3xl">Good to know</h2>
-            <ul className="text-slate marker:text-gold flex list-disc flex-col gap-3 pl-6 text-lg">
-              {e.tips.map((t) => (
-                <li key={t}>{t}</li>
+          <section id="what-to-expect" className="flex flex-col gap-8">
+            <h2 className="text-4xl">What to expect</h2>
+            <ol className="flex flex-col">
+              {e.expect.map((x, i) => (
+                <li
+                  key={x.title}
+                  className="border-line grid gap-2 border-t py-8 md:grid-cols-12 md:gap-8"
+                >
+                  <p className="eyebrow md:col-span-2 md:pt-1.5">Step {i + 1}</p>
+                  <h3 className="text-2xl font-normal md:col-span-4">{x.title}</h3>
+                  <p className="text-slate md:col-span-6">{x.text}</p>
+                </li>
               ))}
-            </ul>
-          </div>
-          {places.length ? (
-            <div className="flex flex-col gap-5">
-              <h2 className="text-3xl">Where it happens</h2>
-              <ul className="flex flex-col">
-                {places.map((d) => (
-                  <li key={d.slug} className="border-line border-b py-4 first:border-t">
-                    <Link
-                      href={`/destinations/${d.slug}`}
-                      className="hover:text-saddle flex items-center justify-between gap-4"
-                    >
-                      <span className="font-display text-lg uppercase">{d.name}</span>
-                      <span className="text-slate text-sm">{d.tagline}</span>
-                    </Link>
-                  </li>
+            </ol>
+          </section>
+
+          <section id="good-to-know" className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+            <div className="flex flex-col gap-6">
+              <h2 className="text-4xl">Good to know</h2>
+              <ul className="text-slate marker:text-saddle flex list-disc flex-col gap-3 pl-5 text-lg">
+                {e.tips.map((t) => (
+                  <li key={t}>{t}</li>
                 ))}
               </ul>
             </div>
-          ) : null}
-        </Container>
-      </section>
+            {places.length ? (
+              <div className="flex flex-col gap-6">
+                <h2 className="text-4xl">Where it happens</h2>
+                <ul className="flex flex-col">
+                  {places.map((d) => (
+                    <li key={d.slug} className="border-line border-b first:border-t">
+                      <Link
+                        href={`/destinations/${d.slug}`}
+                        className="group hover:text-saddle flex items-center justify-between gap-4 py-5 transition-colors"
+                      >
+                        <span>
+                          <span className="block font-semibold">{d.name}</span>
+                          <span className="text-slate text-[15px]">{d.tagline}</span>
+                        </span>
+                        <ChevronRight
+                          aria-hidden
+                          className="size-4 shrink-0 transition-transform group-hover:translate-x-1"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
 
-      <section className="bg-sand py-20">
-        <Container className="flex flex-col gap-10">
-          <h2 className="text-3xl">More experiences</h2>
-          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
-            {more.map((x) => (
-              <ExperienceCard key={x.slug} experience={x} />
-            ))}
-          </div>
+          <section id="more" className="flex flex-col gap-10">
+            <h2 className="text-4xl">More experiences</h2>
+            <div className="reveal-stagger grid grid-cols-2 gap-x-5 gap-y-9 md:gap-x-7 lg:grid-cols-4">
+              {more.map((x) => (
+                <ExperienceCard key={x.slug} experience={x} brief />
+              ))}
+            </div>
+          </section>
         </Container>
-      </section>
+
+        <StickyBar
+          title={e.name}
+          place={[...new Set(places.map((d) => d.country ?? d.name))].join(", ") || "East Africa"}
+          links={[
+            { label: "What to expect", href: "#what-to-expect" },
+            { label: "Good to know", href: "#good-to-know" },
+            { label: "More experiences", href: "#more" },
+          ]}
+          cta="Enquire"
+        />
+      </div>
       <CtaBand />
     </main>
   );

@@ -61,7 +61,7 @@ export default async function GuidePage({ params }: PageProps<"/travel-guide/[sl
           <ArticleBody blocks={g.body} />
         </Container>
       </article>
-      <section className="bg-sand py-20">
+      <section className="py-20">
         <Container className="flex flex-col gap-10">
           <h2 className="text-3xl">More from the guide</h2>
           <div className="reveal-stagger grid gap-6 md:grid-cols-3">

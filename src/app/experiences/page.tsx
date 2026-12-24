@@ -16,14 +16,10 @@ export default function ExperiencesPage() {
   return (
     <main>
       <ImageHero
-        tall
         image="/images/elephant-dust-bath.jpeg"
         alt="An elephant dusting itself on the savannah"
-        eyebrow="Experiences"
         title="What you will do"
         text="From the quiet hour with a gorilla family to a candlelit dinner on the savannah, these are the moments we build journeys around."
-        primary={{ label: "Plan your journey", href: "/contact" }}
-        secondary={{ label: "Signature journeys", href: "/journeys" }}
       />
 
       <section className="py-20 md:py-24">

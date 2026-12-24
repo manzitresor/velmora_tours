@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { absoluteUrl } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export type Crumb = { label: string; href?: string };
 
 /** Visible breadcrumb trail plus BreadcrumbList structured data. */
-export function Breadcrumbs({ items, light }: { items: Crumb[]; light?: boolean }) {
+export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <>
       <JsonLd
@@ -26,22 +25,16 @@ export function Breadcrumbs({ items, light }: { items: Crumb[]; light?: boolean 
           {items.map((c, i) => (
             <li key={c.label} className="flex items-center gap-2">
               {c.href ? (
-                <Link
-                  href={c.href}
-                  className={cn(
-                    "underline underline-offset-4",
-                    light ? "text-gold-light" : "text-saddle",
-                  )}
-                >
+                <Link href={c.href} className="text-saddle underline underline-offset-4">
                   {c.label}
                 </Link>
               ) : (
-                <span aria-current="page" className={light ? "text-white/80" : "text-slate"}>
+                <span aria-current="page" className="text-slate">
                   {c.label}
                 </span>
               )}
               {i < items.length - 1 ? (
-                <span aria-hidden className={light ? "text-white/50" : "text-slate/60"}>
+                <span aria-hidden className="text-slate/60">
                   /
                 </span>
               ) : null}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { Photo } from "@/components/ui/photo";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { ImageHero } from "@/components/ui/image-hero";
 import { CtaBand } from "@/components/sections/cta";
 
 export const metadata: Metadata = {
@@ -64,13 +64,14 @@ const criteria = [
 export default function StaysPage() {
   return (
     <main>
+      <ImageHero
+        image="/images/rwanda-forest-lodge.jpeg"
+        alt="Thatched forest lodge among the hills of Rwanda at dusk"
+        title="Where you will sleep"
+        text="We choose only places we know and trust. Your designer recommends specific lodges and camps for your dates and budget."
+      />
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-14">
-          <SectionHeading
-            eyebrow="Stays"
-            title="Where you will sleep"
-            text="We choose only places we know and trust. Your designer recommends specific lodges and camps for your dates and budget."
-          />
           <ul className="reveal-stagger grid gap-x-8 gap-y-14 md:grid-cols-2">
             {stays.map((s) => (
               <li key={s.name} className="flex flex-col gap-4">
@@ -92,12 +93,12 @@ export default function StaysPage() {
           </ul>
         </Container>
       </section>
-      <section className="bg-sand py-20">
+      <section className="pb-24">
         <Container className="flex flex-col gap-10">
           <h2 className="text-3xl">What we look for</h2>
           <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {criteria.map((c) => (
-              <li key={c.title} className="bg-ivory flex flex-col gap-3 rounded-3xl p-7">
+              <li key={c.title} className="border-line flex flex-col gap-3 border-t pt-6">
                 <h3 className="text-xl">{c.title}</h3>
                 <p className="text-slate">{c.text}</p>
               </li>

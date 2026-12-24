@@ -16,14 +16,10 @@ export default function TravelGuidePage() {
   return (
     <main>
       <ImageHero
-        tall
         image="/images/nyungwe-canopy-walk.jpeg"
         alt="The canopy walkway above Nyungwe Forest"
-        eyebrow="Travel guide"
         title="Before you go"
         text="Calm, practical answers to the questions every traveller asks. Your designer covers the specifics for your journey."
-        primary={{ label: "Ask a designer", href: "/contact" }}
-        secondary={{ label: "Read the FAQ", href: "/faq" }}
       />
 
       <section className="py-20 md:py-24">

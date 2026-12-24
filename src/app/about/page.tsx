@@ -72,19 +72,15 @@ export default function AboutPage() {
         }}
       />
       <ImageHero
-        tall
         image="/images/akagera-savannah.jpg"
         alt="Wildlife on the savannah of Akagera National Park"
-        eyebrow="About Velmora"
         title="Travel, designed with care"
         text="Velmora Luxury Travel creates bespoke journeys across East Africa, each led by a personal travel designer from first conversation to final transfer."
-        primary={{ label: "Plan your journey", href: "/contact" }}
-        secondary={{ label: "How it works", href: "#how-it-works" }}
       />
 
       <section className="py-20 md:py-24">
         <Container className="mx-auto flex max-w-3xl flex-col gap-6">
-          <SectionHeading eyebrow="Our story" title="Why Velmora exists" />
+          <SectionHeading title="Why Velmora exists" />
           <p className="text-slate text-lg">
             [YOUR STORY: who you are, where you are based and why you do this.]
           </p>
@@ -95,15 +91,12 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-sand py-20 md:py-24">
+      <section className="pb-20 md:pb-24">
         <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="What we believe" title="Three promises" />
+          <SectionHeading title="Three promises" />
           <ul className="reveal-stagger grid gap-6 md:grid-cols-3">
             {values.map((v) => (
-              <li
-                key={v.title}
-                className="border-line flex flex-col gap-3 rounded-3xl border bg-white p-8"
-              >
+              <li key={v.title} className="border-line flex flex-col gap-3 border-t pt-6">
                 <h3 className="text-xl">{v.title}</h3>
                 <p className="text-slate">{v.text}</p>
               </li>
@@ -115,12 +108,12 @@ export default function AboutPage() {
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-12">
           <div id="how-it-works" className="scroll-mt-28">
-            <SectionHeading eyebrow="How it works" title="From first call to final transfer" />
+            <SectionHeading title="From first call to final transfer" />
           </div>
           <ol className="reveal-stagger grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s) => (
               <li key={s.n} className="border-line flex flex-col gap-3 border-t pt-6">
-                <span aria-hidden className="font-display text-gold text-4xl">
+                <span aria-hidden className="font-display text-saddle text-4xl font-light">
                   {s.n}
                 </span>
                 <h3 className="text-xl">{s.title}</h3>
@@ -131,15 +124,15 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-abyss mx-3 rounded-3xl py-20 text-white md:mx-4 md:py-24">
+      <section className="bg-gold py-20 md:py-28">
         <Container className="flex flex-col gap-12">
-          <SectionHeading light eyebrow="At your service" title="What every journey includes" />
+          <SectionHeading title="What every journey includes" />
           <ul className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p) => (
-              <li key={p.title} className="bg-teal flex flex-col gap-3 rounded-3xl p-8">
-                <p className="eyebrow text-gold-light">{p.kicker}</p>
+              <li key={p.title} className="border-abyss/30 flex flex-col gap-2 border-t pt-6">
+                <p className="font-medium">{p.kicker}</p>
                 <h3 className="text-xl">{p.title}</h3>
-                <p className="text-white/80">{p.text}</p>
+                <p className="text-abyss">{p.text}</p>
               </li>
             ))}
           </ul>
@@ -148,7 +141,7 @@ export default function AboutPage() {
 
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="The team" title="The people behind your journey" />
+          <SectionHeading title="The people behind your journey" />
           <ul className="reveal-stagger grid gap-8 sm:grid-cols-3">
             {team.map((t, i) => (
               <li key={i} className="flex flex-col gap-4">

@@ -1,13 +1,15 @@
-import { Cinzel, Lexend } from "next/font/google";
+import { DM_Sans, Newsreader } from "next/font/google";
 
-export const cinzel = Cinzel({
+export const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-cinzel",
+  // Optical sizing gives large headings a finer, sharper cut.
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-export const lexend = Lexend({
+export const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-lexend",
+  variable: "--font-dm-sans",
   display: "swap",
 });

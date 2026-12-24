@@ -16,19 +16,15 @@ export default function JourneysPage() {
   return (
     <main>
       <ImageHero
-        tall
         image="/images/akagera-elephant.jpeg"
         alt="An elephant walking across the savannah"
-        eyebrow="Signature journeys"
         title="Starting points, never packages"
         text="Choose a journey to begin with. Your designer will reshape the route, the pace and the places you stay."
-        primary={{ label: "Design my own", href: "/contact" }}
-        secondary={{ label: "Explore destinations", href: "/destinations" }}
       />
 
       <section className="py-20 md:py-24">
         <Container className="flex flex-col gap-14">
-          <div className="reveal-stagger grid gap-8 md:grid-cols-3">
+          <div className="reveal-stagger grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {journeys.map((j) => (
               <JourneyCard key={j.slug} journey={j} />
             ))}

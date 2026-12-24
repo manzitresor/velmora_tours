@@ -1,77 +1,122 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { buttonStyles } from "@/components/ui/button";
 import { Logo } from "./logo";
 
+const more = [
+  { label: "Stays", href: "/stays" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+];
+
+/**
+ * Transparent over pages that open with a photo hero, solid once scrolled.
+ * The colour switch lives in globals.css (`.site-header`).
+ */
 export function Header() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const menu = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const close = () => menu.current?.close();
 
   return (
-    <header className="sticky top-0 z-50 p-3 md:p-4">
-      <div className="bg-abyss shadow-lift rounded-2xl text-white">
-        <div className="max-w-site mx-auto flex min-h-18 items-center justify-between gap-6 px-5 md:px-8">
-          <Logo light />
-          <nav
-            aria-label="Primary"
-            className="hidden flex-1 items-center justify-center gap-8 text-[15px] xl:flex"
-          >
-            {site.nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-                className="hover:text-gold-light aria-[current=page]:decoration-gold-light py-2 text-white transition-colors aria-[current=page]:underline aria-[current=page]:underline-offset-8"
-              >
-                {item.label}
-              </Link>
-            ))}
+    <header className="site-header sticky top-0 z-50" data-top={atTop}>
+      <div className="flex h-20 items-center justify-between gap-6 px-6 md:px-8">
+        <Logo />
+        <div className="flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+            <Link href="/destinations" className="underline-offset-8 hover:underline">
+              Destinations
+            </Link>
+            <Link href="/journeys" className="underline-offset-8 hover:underline">
+              Journeys
+            </Link>
           </nav>
           <Link
             href="/contact"
             className={cn(
               buttonStyles({ variant: "gold" }),
-              "hidden min-h-11 px-6 text-[13px] xl:inline-flex",
+              "hidden min-h-11 px-5 text-sm sm:flex",
             )}
           >
             Plan your trip
           </Link>
           <button
             type="button"
-            className="grid size-11 place-items-center text-white xl:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            aria-haspopup="dialog"
+            className="flex min-h-11 cursor-pointer items-center gap-2"
+            onClick={() => menu.current?.showModal()}
           >
-            {open ? <X /> : <Menu />}
+            Menu <Menu aria-hidden className="size-6" strokeWidth={1.5} />
           </button>
         </div>
-        {open ? (
-          <nav
-            id="mobile-nav"
-            aria-label="Mobile"
-            className="flex flex-col gap-1 px-6 pb-6 xl:hidden"
+      </div>
+
+      <dialog
+        ref={menu}
+        aria-label="Menu"
+        className="bg-ivory text-abyss m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto"
+      >
+        <div className="flex h-20 items-center justify-between px-6 md:px-8">
+          <span className="font-display text-lg tracking-[0.28em]">VELMORA</span>
+          <button
+            type="button"
+            className="flex min-h-11 cursor-pointer items-center gap-2"
+            onClick={close}
           >
-            {[...site.nav, { label: "Plan your trip", href: "/contact" }].map((item) => (
+            Close <X aria-hidden className="size-6" strokeWidth={1.5} />
+          </button>
+        </div>
+        <div className="max-w-site mx-auto grid gap-12 px-6 py-10 md:grid-cols-12 md:px-12 md:py-16 lg:px-20">
+          <nav aria-label="Main menu" className="flex flex-col md:col-span-7">
+            {site.nav.map((item) => (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
-                onClick={() => setOpen(false)}
-                className="font-display border-b border-white/10 py-4 text-lg tracking-wide text-white uppercase"
+                onClick={close}
+                className="font-display hover:text-saddle py-2 text-4xl font-light transition-colors md:text-5xl"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-        ) : null}
-      </div>
+          <div className="flex flex-col gap-10 md:col-span-4 md:col-start-9">
+            <nav aria-label="More" className="flex flex-col">
+              {more.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={close}
+                  className="border-line hover:text-saddle border-b py-4 font-medium transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <p className="text-slate">
+              Speak to a designer
+              <a
+                href={site.phoneHref}
+                className="font-display text-abyss hover:text-saddle mt-1 block text-2xl"
+              >
+                {site.phone}
+              </a>
+            </p>
+          </div>
+        </div>
+      </dialog>
     </header>
   );
 }

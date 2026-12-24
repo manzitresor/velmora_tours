@@ -16,14 +16,10 @@ export default function JournalPage() {
   return (
     <main>
       <ImageHero
-        tall
         image="/images/gorillas-in-the-undergrowth.jpeg"
         alt="Mountain gorillas resting in the undergrowth"
-        eyebrow="The Journal"
         title="Notes from the road"
         text="Practical guides and stories to help you plan, and to make you want to go."
-        primary={{ label: "Plan your journey", href: "/contact" }}
-        secondary={{ label: "Travel guide", href: "/travel-guide" }}
       />
 
       <section className="py-20 md:py-24">

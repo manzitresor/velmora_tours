@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { cinzel, lexend } from "@/lib/fonts";
+import { dmSans, newsreader } from "@/lib/fonts";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Header } from "@/components/layout/header";
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#103427",
+  themeColor: "#1f1f1f",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${lexend.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${dmSans.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd
           data={{
@@ -46,7 +46,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             telephone: site.phone,
           }}
         />
-        <div aria-hidden className="scroll-progress" />
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />

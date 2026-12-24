@@ -87,7 +87,7 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
           </div>
         </Container>
       </article>
-      <section className="bg-sand py-20">
+      <section className="py-20">
         <Container className="flex flex-col gap-10">
           <h2 className="text-3xl">Keep reading</h2>
           <div className="reveal-stagger grid gap-8 md:grid-cols-2">

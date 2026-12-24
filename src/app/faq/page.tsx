@@ -32,7 +32,7 @@ export default function FaqPage() {
       <section className="py-20 md:py-24">
         <Container className="flex max-w-4xl flex-col gap-14">
           <SectionHeading
-            eyebrow="FAQ"
+            as="h1"
             title="Your questions, answered"
             text="Can't find what you need? Send us a message and a designer will reply within 24 hours."
           />

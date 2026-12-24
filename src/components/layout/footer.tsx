@@ -7,8 +7,8 @@ import { destinations } from "@/content/destinations";
 import { experiences } from "@/content/experiences";
 import { Container } from "@/components/ui/container";
 
-const colTitle = "mb-5 text-xs font-medium tracking-[0.24em] text-gold-light uppercase";
-const link = "py-1 transition-colors hover:text-white";
+const colTitle = "mb-4 font-sans text-base font-semibold text-abyss";
+const link = "py-1 transition-colors hover:text-saddle";
 
 const columns = [
   {
@@ -42,27 +42,25 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="bg-abyss mx-3 mt-12 mb-3 overflow-hidden rounded-3xl text-white/75 md:mx-4 md:mb-4">
+    <footer className="bg-ivory text-slate">
       <Container className="py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand and contact */}
           <div className="flex flex-col gap-6 lg:col-span-4">
-            <Logo light />
-            <p className="font-display text-gold-light text-sm tracking-wider uppercase">
-              {site.slogan}
-            </p>
+            <Logo className="text-saddle" />
+            <p className="font-display text-abyss text-2xl font-light">{site.slogan}</p>
             <p className="max-w-sm text-sm leading-relaxed">{site.description}</p>
             <ul className="flex flex-col gap-3 text-sm">
               <li className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                <span className="bg-sand grid size-9 place-items-center rounded-full">
                   <Phone aria-hidden className="size-4" />
                 </span>
-                <a href={site.phoneHref} className="hover:text-white">
+                <a href={site.phoneHref} className="hover:text-saddle">
                   {site.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                <span className="bg-sand grid size-9 place-items-center rounded-full">
                   <Mail aria-hidden className="size-4" />
                 </span>
                 <span>{site.email}</span>
@@ -86,21 +84,21 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60">
+        <div className="border-line text-slate mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs">
           <p>
             © <CopyrightYear /> {site.name}. All rights reserved.
           </p>
           <nav aria-label="Legal" className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white">
+            <Link href="/privacy" className="hover:text-saddle">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-white">
+            <Link href="/terms" className="hover:text-saddle">
               Terms
             </Link>
           </nav>
           <a
             href="#top"
-            className="hover:text-abyss flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 transition-colors hover:bg-white"
+            className="hover:text-abyss border-line flex items-center gap-2 rounded-sm border px-4 py-2 transition-colors hover:bg-white"
           >
             Back to top <ArrowUp aria-hidden className="size-3.5" />
           </a>

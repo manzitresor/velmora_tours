@@ -1,0 +1,32 @@
+# Deploying to Cloudflare Workers
+
+The site runs on Cloudflare Workers through the OpenNext adapter (`@opennextjs/cloudflare`).
+
+## Commands
+
+- `npm run preview`: build and run locally in the Workers runtime (http://localhost:8787)
+- `npm run deploy`: build and deploy (needs `npx wrangler login` first)
+
+## Workers Builds (deploy from GitHub)
+
+In dash.cloudflare.com: Workers & Pages, Create, Import a repository, choose `velmora_tours`.
+
+- Production branch: `main`
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
+- Worker name must match `name` in `wrangler.jsonc` (`velmora`)
+
+Build variables (Settings, Build, Variables and secrets):
+
+- `NEXT_PUBLIC_SITE_URL`: the live URL, e.g. `https://velmora.example.com`
+
+Runtime variables and secrets (Settings, Variables and secrets):
+
+- `RESEND_API_KEY` (secret)
+- `INQUIRY_TO_EMAIL`
+- `INQUIRY_FROM_EMAIL`
+
+## Notes
+
+- `cacheComponents` is switched off in `next.config.ts` because Cloudflare's adapter does not fully support it yet (pages returned 500 in local Workers preview). The site is fully static, so nothing is lost.
+- Images are optimised through the `IMAGES` binding in `wrangler.jsonc`.

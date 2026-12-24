@@ -12,9 +12,6 @@ import { destinations } from "@/content/destinations";
 import { experiences, getExperience } from "@/content/experiences";
 import { absoluteUrl } from "@/lib/site";
 
-// Every slug is known at build time, so these routes are fully prerendered.
-export const instant = false;
-
 export function generateStaticParams() {
   return experiences.map((e) => ({ slug: e.slug }));
 }

@@ -4,8 +4,6 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 const withAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   reactStrictMode: true,
   poweredByHeader: false,
   images: {

@@ -9,9 +9,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { formatDate, getPost, posts } from "@/content/posts";
 import { absoluteUrl, site } from "@/lib/site";
 
-// Every slug is known at build time, so these routes are fully prerendered.
-export const instant = false;
-
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }

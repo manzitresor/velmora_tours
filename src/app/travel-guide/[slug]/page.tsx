@@ -10,9 +10,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getGuide, guides } from "@/content/guide";
 import { absoluteUrl, site } from "@/lib/site";
 
-// Every slug is known at build time, so these routes are fully prerendered.
-export const instant = false;
-
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }

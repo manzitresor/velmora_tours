@@ -1,8 +1,4 @@
-import { cacheLife } from "next/cache";
-
-/** Cached so the current year is computed at build/revalidate time, not per request. */
-export async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
+/** Pages are prerendered, so the year is set at build time and updates on each deploy. */
+export function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }

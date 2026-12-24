@@ -7,9 +7,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { journeys, getJourney } from "@/content/journeys";
 import { absoluteUrl } from "@/lib/site";
 
-// Every slug is known at build time, so these routes are fully prerendered.
-export const instant = false;
-
 export function generateStaticParams() {
   return journeys.map((j) => ({ slug: j.slug }));
 }

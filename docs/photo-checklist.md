@@ -11,23 +11,23 @@ Pages that still show a tinted placeholder instead of a photo. Save each file in
 
 ## Needed
 
-| # | Suggested filename | Subject | Where it appears | Content file |
-| - | ------------------ | ------- | ---------------- | ------------ |
-| 1 | `lake-kivu.jpg` | Lake Kivu at sunrise or sunset, boats or villas on the shore | Destination page "Lake Kivu", experience "Lake Kivu retreats", journal post "Lake Kivu and slow travel" | `src/content/destinations.ts`, `experiences.ts`, `posts.ts` |
-| 2 | `kigali-city.jpg` | Kigali skyline, a street, or Kimironko Market | Destination "Kigali", journal post "A day in Kigali" | `destinations.ts`, `posts.ts` |
-| 3 | `queen-elizabeth-kazinga.jpg` | Hippos or elephants on the Kazinga Channel, or a tree-climbing lion at Ishasha | Destination "Queen Elizabeth National Park" | `destinations.ts` |
-| 4 | `zanzibar-beach.jpg` | White-sand beach, a dhow at sunset, or Stone Town doorways | Destination "Zanzibar" | `destinations.ts` |
-| 5 | `nairobi-giraffes.jpg` | Giraffes with the Nairobi skyline, or the Giraffe Centre | Destination "Nairobi" | `destinations.ts` |
-| 6 | `honeymoon-dinner.jpg` | A candlelit dinner or a couple at a lodge terrace | Experience "Honeymoons and celebrations" | `experiences.ts` |
-| 7 | `stay-lakeside-villa.jpg` | A lakeside villa or terrace | Stays page, "Lakeside villas" | `src/app/stays/page.tsx` |
-| 8 | `stay-city-hotel.jpg` | A boutique city hotel room or lobby | Stays page, "City hotels" | `src/app/stays/page.tsx` |
+| #   | Suggested filename            | Subject                                                                        | Where it appears                                                                                        | Content file                                                |
+| --- | ----------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 1   | `lake-kivu.jpg`               | Lake Kivu at sunrise or sunset, boats or villas on the shore                   | Destination page "Lake Kivu", experience "Lake Kivu retreats", journal post "Lake Kivu and slow travel" | `src/content/destinations.ts`, `experiences.ts`, `posts.ts` |
+| 2   | `kigali-city.jpg`             | Kigali skyline, a street, or Kimironko Market                                  | Destination "Kigali", journal post "A day in Kigali"                                                    | `destinations.ts`, `posts.ts`                               |
+| 3   | `queen-elizabeth-kazinga.jpg` | Hippos or elephants on the Kazinga Channel, or a tree-climbing lion at Ishasha | Destination "Queen Elizabeth National Park"                                                             | `destinations.ts`                                           |
+| 4   | `zanzibar-beach.jpg`          | White-sand beach, a dhow at sunset, or Stone Town doorways                     | Destination "Zanzibar"                                                                                  | `destinations.ts`                                           |
+| 5   | `nairobi-giraffes.jpg`        | Giraffes with the Nairobi skyline, or the Giraffe Centre                       | Destination "Nairobi"                                                                                   | `destinations.ts`                                           |
+| 6   | `honeymoon-dinner.jpg`        | A candlelit dinner or a couple at a lodge terrace                              | Experience "Honeymoons and celebrations"                                                                | `experiences.ts`                                            |
+| 7   | `stay-lakeside-villa.jpg`     | A lakeside villa or terrace                                                    | Stays page, "Lakeside villas"                                                                           | `src/app/stays/page.tsx`                                    |
+| 8   | `stay-city-hotel.jpg`         | A boutique city hotel room or lobby                                            | Stays page, "City hotels"                                                                               | `src/app/stays/page.tsx`                                    |
 
 ## People
 
-| # | Suggested filename | Subject | Where it appears |
-| - | ------------------ | ------- | ---------------- |
-| 9 | `team-[name].jpg` | Portrait of each team member, 4:5, plain background | About page, team grid (`src/app/about/page.tsx`) |
-| 10 | `about-team.jpg` | The team together, or a designer with guests | About page story (optional; the page currently uses an Akagera photo) |
+| #   | Suggested filename | Subject                                             | Where it appears                                                      |
+| --- | ------------------ | --------------------------------------------------- | --------------------------------------------------------------------- |
+| 9   | `team-[name].jpg`  | Portrait of each team member, 4:5, plain background | About page, team grid (`src/app/about/page.tsx`)                      |
+| 10  | `about-team.jpg`   | The team together, or a designer with guests        | About page story (optional; the page currently uses an Akagera photo) |
 
 ## Optional upgrades
 

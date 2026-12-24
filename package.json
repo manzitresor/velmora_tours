@@ -13,7 +13,8 @@
     "analyze": "ANALYZE=true next build --webpack",
     "check": "npm run lint && npm run typecheck && npm run test",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy:v2": "SITE_NOINDEX=true NEXT_PUBLIC_SITE_URL=https://velmora-v2.manzitre.workers.dev opennextjs-cloudflare build -c wrangler.v2.jsonc && opennextjs-cloudflare deploy -c wrangler.v2.jsonc"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.24",

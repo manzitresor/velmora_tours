@@ -30,3 +30,5 @@ Runtime variables and secrets (Settings, Variables and secrets):
 
 - `cacheComponents` is switched off in `next.config.ts` because Cloudflare's adapter does not fully support it yet (pages returned 500 in local Workers preview). The site is fully static, so nothing is lost.
 - Images are optimised through the `IMAGES` binding in `wrangler.jsonc`.
+- Live address: https://velmora.manzitre.workers.dev. `npm run deploy` reads `NEXT_PUBLIC_SITE_URL` from `.env.local`; update it there and redeploy when a custom domain is added.
+- Prerendered pages are served from static assets (`open-next.config.ts`), which keeps CPU use near the free plan's limit of 10 ms per request. This cache is read-only, so content changes need a redeploy.
